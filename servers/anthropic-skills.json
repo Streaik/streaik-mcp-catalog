@@ -9,6 +9,11 @@
       "source": "github",
       "url": "https://github.com/Streaik/streaik-mcp-servers"
     },
+    "icons": [
+      {
+        "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.74.0/light/claude-color.png"
+      }
+    ],
     "remotes": [
       {
         "type": "streamable-http",

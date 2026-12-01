@@ -76,6 +76,20 @@ test('headers declare required secret inputs, without publishing credential valu
   }
 });
 
+test('the three provider-backed MCPs publish icons for light and dark themes', () => {
+  for (const file of ['anthropic-skills.json', 'google-images.json', 'openai-images.json']) {
+    const { server: { icons } } = entries.find(entry => entry.file === file);
+    assert.ok(Array.isArray(icons) && icons.length, `${file} must publish icons`);
+    for (const { src, theme } of icons) {
+      assert.equal(new URL(src).protocol, 'https:');
+      assert.ok(theme === undefined || theme === 'light' || theme === 'dark');
+    }
+    for (const theme of ['light', 'dark']) {
+      assert.ok(icons.some(icon => !icon.theme || icon.theme === theme), `${file} must have an icon for ${theme} mode`);
+    }
+  }
+});
+
 test('ported capabilities match the AI Happey contracts, except omitted widgets', async t => {
   // The source checkout is optional; builds and ordinary catalog validation don't depend on it.
   const sourceEnv = process.env.AIHAPPEY_MCP_SOURCE;

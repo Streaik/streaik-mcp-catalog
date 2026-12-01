@@ -9,6 +9,11 @@
       "source": "github",
       "url": "https://github.com/Streaik/streaik-mcp-servers"
     },
+    "icons": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Google-gemini-icon.svg/250px-Google-gemini-icon.svg.png"
+      }
+    ],
     "remotes": [
       {
         "type": "streamable-http",
