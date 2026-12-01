@@ -92,6 +92,6 @@
     "prompts": []
   },
   "obo": {
-    "graph.microsoft.com": "https://graph.microsoft.com/Notes.Read"
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.ReadWrite.All https://graph.microsoft.com/Notes.ReadWrite.All"
   }
 }
