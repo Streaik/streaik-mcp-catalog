@@ -12,6 +12,8 @@ const expected = new Map([
   ['invalid.default-mcp-host/Anthropic-Skills', ['/anthropic-skills', 'x-api-key']],
   ['invalid.default-mcp-host/GitHub-RESTCountries', ['/github-rest-countries']],
   ['invalid.default-mcp-host/ModelContext-Utils', ['/modelcontext-utils']],
+  ['invalid.default-mcp-host/Rijksoverheid-Omgevingsinformatie', ['/rijksoverheid-omgevingsinformatie', 'X-Api-Key']],
+  ['invalid.default-mcp-host/Rijksoverheid-RuimtelijkePlannen', ['/rijksoverheid-ruimtelijke-plannen', 'X-Api-Key']],
   ['invalid.default-mcp-host/Microsoft-OutlookCalendar', ['/microsoft-outlook-calendar']],
   ['invalid.default-mcp-host/Microsoft-OutlookMail', ['/microsoft-outlook-mail']],
   ['invalid.default-mcp-host/Microsoft-OneNote', ['/microsoft-onenote']],
@@ -24,7 +26,7 @@ test('catalog carries one complete registry document per built-in route', () => 
     const { file, server, capabilities, obo } = entry;
     const [path] = expected.get(server.name);
     const graph = path.startsWith('/microsoft-');
-    const hasInstructions = path === '/modelcontext-utils';
+    const hasInstructions = path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
     assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
     if (graph) {
@@ -60,7 +62,8 @@ test('headers declare required secret inputs, without publishing credential valu
       assert.equal(headers, undefined);
       continue;
     }
-    assert.equal(headers.length, 1);
+    const plans = server.name.endsWith('/Rijksoverheid-RuimtelijkePlannen');
+    assert.equal(headers.length, plans ? 2 : 1);
     const [header] = headers;
     assert.equal(header.name, expectedHeader);
     if (header.name === 'Authorization') {
@@ -69,6 +72,23 @@ test('headers declare required secret inputs, without publishing credential valu
       assert.ok(!('default' in header) && !('choices' in header));
       assert.deepEqual(Object.keys(header.variables), ['openai_api_key']);
       assertSecretInput(header.variables.openai_api_key);
+    } else if (header.name === 'X-Api-Key') {
+      assert.equal(header.isRequired, true);
+      assert.equal(header.isSecret, true);
+      assert.equal(header.value, '{omgevingswet_api_key}');
+      assert.ok(!('default' in header) && !('choices' in header));
+      assert.deepEqual(Object.keys(header.variables), ['omgevingswet_api_key']);
+      assertSecretInput(header.variables.omgevingswet_api_key);
+      if (plans) {
+        const crs = headers[1];
+        assert.equal(crs.name, 'Accept-Crs');
+        assert.equal(crs.isRequired, false);
+        assert.equal(crs.isSecret, false);
+        assert.equal(crs.value, '{accept_crs}');
+        assert.deepEqual(Object.keys(crs.variables), ['accept_crs']);
+        assert.equal(crs.variables.accept_crs.default, 'epsg:4258');
+        assert.deepEqual(crs.variables.accept_crs.choices, ['epsg:4258', 'epsg:28992']);
+      }
     } else {
       assert.ok(!('variables' in header));
       assertSecretInput(header);
@@ -97,13 +117,14 @@ test('ported capabilities match the AI Happey contracts, except omitted widgets'
   const { join } = await import('node:path');
   for (const { server, capabilities, obo, instructions } of entries) {
     const name = server.name.split('/').at(-1);
-    if (!obo && !['GitHub-RESTCountries', 'ModelContext-Utils'].includes(name)) continue;
+    if (!obo && !name.startsWith('Rijksoverheid-') && !['GitHub-RESTCountries', 'ModelContext-Utils'].includes(name)) continue;
     const base = join(sourceEnv, server.name.split('/').at(-1));
     const load = async (file, key) => JSON.parse(await readFile(join(base, file), 'utf8'))[key];
     const optional = (file, key) => load(file, key).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
     assert.deepEqual(capabilities.resources, (await optional('Resources.json', 'resources')).filter(resource => !resource.uri.startsWith('ui://')));
     assert.deepEqual(capabilities.resourceTemplates, await optional('ResourceTemplates.json', 'resourceTemplates'));
     assert.deepEqual(capabilities.prompts, await optional('Prompts.json', 'prompts'));
-    if (name === 'ModelContext-Utils') assert.equal(instructions, await load('Server.json', 'instructions'));
+    if (name === 'ModelContext-Utils' || name.startsWith('Rijksoverheid-'))
+      assert.equal(instructions, await load('Server.json', 'instructions'));
   }
 });
