@@ -1,0 +1,71 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-OutlookCalendarPermissions",
+    "title": "Microsoft Outlook Calendar Permissions",
+    "version": "1.0.0",
+    "websiteUrl": "https://outlook.office.com/calendar",
+    "description": "Manage sharing permissions on Outlook calendars without exposing Microsoft 365 Groups.",
+    "icons": [
+      {
+        "src": "https://www.ek.co/wp-content/uploads/2025/04/outlooklogo.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-outlook-calendar-permissions"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/me/calendars?$select=id,name,isDefaultCalendar,canEdit,canShare,owner",
+        "name": "my-shareable-outlook-calendars",
+        "title": "My shareable Outlook calendars",
+        "description": "List signed-in user's calendars and whether each calendar can be edited or shared.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/calendars/{calendarId}/calendarPermissions?$select=id,emailAddress,role,allowedRoles,isRemovable",
+        "name": "outlook-calendar-permissions",
+        "title": "Outlook calendar permissions",
+        "description": "List all sharing permissions and available roles on an Outlook calendar.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/calendars/{calendarId}/calendarPermissions/{permissionId}?$select=id,emailAddress,role,allowedRoles,isRemovable",
+        "name": "outlook-calendar-permission",
+        "title": "Outlook calendar permission",
+        "description": "Get one Outlook calendar sharing permission by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Calendars.ReadWrite"
+  }
+}

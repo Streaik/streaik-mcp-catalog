@@ -1,0 +1,58 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-OneDriveSharing",
+    "title": "Microsoft OneDrive Sharing",
+    "version": "1.0.0",
+    "description": "Manage sharing links and direct permissions for OneDrive and SharePoint files and folders.",
+    "websiteUrl": "https://www.microsoft365.com/launch/onedrive",
+    "icons": [
+      {
+        "src": "https://www.aaudxp-cms.aau.dk/media/3sglfyu0/onedrive.png?width=960"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-onedrive-sharing"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/drives/{driveId}/items/{itemId}/permissions",
+        "name": "drive-item-permissions",
+        "title": "List drive item permissions",
+        "description": "Lists sharing links and direct permissions for a OneDrive or SharePoint drive item.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/drives/{driveId}/items/{itemId}/permissions/{permissionId}",
+        "name": "drive-item-permission",
+        "title": "Get drive item permission",
+        "description": "Gets one sharing permission for a OneDrive or SharePoint drive item.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Files.ReadWrite.All https://graph.microsoft.com/Sites.ReadWrite.All"
+  }
+}

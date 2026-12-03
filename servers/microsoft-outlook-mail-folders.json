@@ -1,0 +1,70 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-OutlookMailFolders",
+    "title": "Microsoft Outlook Mail Folders",
+    "version": "1.0.0",
+    "websiteUrl": "https://outlook.office.com/mail",
+    "description": "Read and manage the signed-in user's Outlook mail-folder hierarchy.",
+    "icons": [
+      {
+        "src": "https://www.ek.co/wp-content/uploads/2025/04/outlooklogo.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-outlook-mail-folders"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/me/mailFolders?$select=id,displayName,parentFolderId,childFolderCount,totalItemCount,unreadItemCount,isHidden&includeHiddenFolders=true",
+        "name": "outlook-mail-folders",
+        "title": "Outlook mail folders",
+        "description": "List top-level Outlook mail folders, including hidden folders.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/me/mailFolders/{folderId}?$select=id,displayName,parentFolderId,childFolderCount,totalItemCount,unreadItemCount,isHidden",
+        "name": "outlook-mail-folder",
+        "title": "Outlook mail folder",
+        "description": "Get one Outlook mail folder by ID or well-known name.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/me/mailFolders/{folderId}/childFolders?$select=id,displayName,parentFolderId,childFolderCount,totalItemCount,unreadItemCount,isHidden&includeHiddenFolders=true",
+        "name": "outlook-child-mail-folders",
+        "title": "Outlook child mail folders",
+        "description": "List the direct child folders of an Outlook mail folder.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Mail.ReadWrite"
+  }
+}
