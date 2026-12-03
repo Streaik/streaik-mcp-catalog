@@ -1,0 +1,85 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-OutlookSettings",
+    "title": "Microsoft Outlook Settings",
+    "version": "1.0.0",
+    "websiteUrl": "https://outlook.office.com/mail/options",
+    "description": "Manage Outlook master categories and inbox rules through delegated Microsoft Graph access.",
+    "icons": [
+      {
+        "src": "https://www.ek.co/wp-content/uploads/2025/04/outlooklogo.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-outlook-settings"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/me/outlook/masterCategories?$select=id,displayName,color",
+        "name": "outlook-master-categories",
+        "title": "Outlook master categories",
+        "description": "List the signed-in user's Outlook master categories.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/me/mailFolders/inbox/messageRules?$select=id,displayName,sequence,isEnabled,conditions,actions",
+        "name": "outlook-inbox-rules",
+        "title": "Outlook inbox rules",
+        "description": "List the signed-in user's Outlook inbox rules, conditions, and actions.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/outlook/masterCategories/{categoryId}?$select=id,displayName,color",
+        "name": "outlook-master-category",
+        "title": "Outlook master category",
+        "description": "Get an Outlook master category by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/mailFolders/inbox/messageRules/{ruleId}?$select=id,displayName,sequence,isEnabled,conditions,actions",
+        "name": "outlook-inbox-rule",
+        "title": "Outlook inbox rule",
+        "description": "Get an Outlook inbox rule by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/MailboxSettings.ReadWrite"
+  }
+}
