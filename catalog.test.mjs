@@ -16,6 +16,8 @@ const expected = new Map([
   ['invalid.default-mcp-host/Rijksoverheid-RuimtelijkePlannen', ['/rijksoverheid-ruimtelijke-plannen', 'X-Api-Key']],
   ['invalid.default-mcp-host/Microsoft-OutlookCalendar', ['/microsoft-outlook-calendar']],
   ['invalid.default-mcp-host/Microsoft-OutlookMail', ['/microsoft-outlook-mail']],
+  ['invalid.default-mcp-host/Microsoft-OutlookDelegatedMail', ['/microsoft-outlook-delegated-mail']],
+  ['invalid.default-mcp-host/Microsoft-Security', ['/microsoft-security']],
   ['invalid.default-mcp-host/Microsoft-OneNote', ['/microsoft-onenote']],
   ['invalid.default-mcp-host/Microsoft-OneDrive', ['/microsoft-onedrive']],
   ['invalid.default-mcp-host/Microsoft-Users', ['/microsoft-users']],

@@ -1,0 +1,665 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Security",
+    "title": "Microsoft Security",
+    "description": "Investigate and act on Microsoft 365 security: alerts, risky users, audit logs and incidents.",
+    "version": "1.0.0",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-security"
+      }
+    ],
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/security/alerts?$top=10&$select=id,title,severity,status,createdDateTime",
+        "name": "recent-security-alerts",
+        "title": "Recent security alerts",
+        "description": "Gets the 10 most recent alerts with title, severity, status and timestamp.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/security/secureScores?$top=7&$select=id,createdDateTime,currentScore,maxScore",
+        "name": "last-7-secure-scores",
+        "title": "Last 7 secure scores",
+        "description": "Fetches seven days of secure score snapshots for trend analysis.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/security/threatIndicators?$top=10&$select=id,indicatorType,displayName",
+        "name": "recent-threat-indicators",
+        "title": "Recent threat indicators",
+        "description": "Gets the latest 10 IoCs by type and name.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/security/secureScoreControlProfiles?$select=id,controlName,controlCategory,actionType,actionUrl",
+        "name": "all-secure-score-controls",
+        "title": "All secure score controls",
+        "description": "Retrieves all control profiles with their names, categories and action types.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/security/alerts_v2?$top=25&$select=id,title,severity,status,serviceSource,createdDateTime,alertWebUrl,incidentWebUrl",
+        "name": "security-alerts-v2",
+        "title": "Security alerts",
+        "description": "Latest alerts using the v2 schema. Use templates for filters.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/security/incidents?$top=20&$select=id,displayName,severity,status,createdDateTime,lastUpdateDateTime,incidentWebUrl",
+        "name": "security-incidents",
+        "title": "Security incidents",
+        "description": "Incident-level correlation of alerts. Use templates for filters.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/auditLogs/signIns?$top=200&$select=id,createdDateTime,userPrincipalName,ipAddress,appId,conditionalAccessStatus,status",
+        "name": "auditlogs-signins",
+        "title": "Sign-ins",
+        "description": "Recent sign-in telemetry. Use templates for date/CA filters.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/auditLogs/directoryAudits?$top=200&$select=id,activityDateTime,activityDisplayName,initiatedBy,result,category,targetResources",
+        "name": "auditlogs-directory-audits",
+        "title": "Directory audit events",
+        "description": "Recent directory changes.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/auditLogs/provisioning?$top=200&$select=id,activityDateTime,action,sourceSystem,targetSystem,statusInfo",
+        "name": "auditlogs-provisioning",
+        "title": "Provisioning events",
+        "description": "Recent (de)provisioning events.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/security/auditLog/queries?$top=50&$select=id,displayName,filter,status,createdDateTime,lastModifiedDateTime",
+        "name": "security-auditlog-queries",
+        "title": "Audit log queries",
+        "description": "Retrieve audit log queries from Microsoft Graph Security API. Supports filters and pagination.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/identityProtection/riskyUsers?$top=50&$select=id,userPrincipalName,riskLevel,riskState,riskLastUpdatedDateTime",
+        "name": "identityprotection-risky-users",
+        "title": "Risky users",
+        "description": "Risky users summary.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/identityProtection/riskDetections?$top=200&$select=id,detectedDateTime,riskLevel,riskEventType,ipAddress,location,userId",
+        "name": "identityprotection-risk-detections",
+        "title": "Risk detections",
+        "description": "Raw risk detections.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/reports/authenticationMethods/userRegistrationDetails?$top=999&$select=userId,userDisplayName,userPrincipalName,isMfaRegistered,isMfaCapable,isSsprRegistered,isSsprEnabled,methodsRegistered,systemPreferredAuthenticationMethods",
+        "name": "authmethods-user-registration-details",
+        "title": "Auth methods user registration details",
+        "description": "Per-user MFA/SSPR registration. Use templates for MFA-only view.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/reports/authenticationMethods/usersRegisteredByMethod(includedUserTypes='all',includedUserRoles='all')",
+        "name": "authmethods-users-registered-by-method",
+        "title": "Auth methods users registered by method",
+        "description": "Tenant-level summary by method.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/reports/authenticationMethods/usersRegisteredByFeature",
+        "name": "authmethods-users-registered-by-feature",
+        "title": "Auth methods users registered by feature",
+        "description": "Tenant-level capability summary.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/deviceManagement/managedDevices?$select=id,deviceName,operatingSystem,osVersion,complianceState,userPrincipalName,lastSyncDateTime",
+        "name": "intune-managed-devices",
+        "title": "Managed devices",
+        "description": "Device inventory posture. Use templates for OS/other filters.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/deviceManagement/deviceCompliancePolicies?$select=id,displayName,version",
+        "name": "intune-device-compliance-policies",
+        "title": "Device compliance policies",
+        "description": "Compliance policy list.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/roleManagement/directory/roleAssignments?$top=200&$select=id,principalId,roleDefinitionId,scopeId",
+        "name": "directory-role-assignments",
+        "title": "Directory role assignments",
+        "description": "Current role assignments.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/identityGovernance/roleManagementAlerts/alerts?$filter=scopeId eq '/' and scopeType eq 'DirectoryRole'&$expand=alertIncidents,alertDefinition",
+        "name": "pim-role-management-alerts",
+        "title": "PIM role management alerts",
+        "description": "PIM alerts for Entra roles.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/security/attackSimulation/simulations?$top=50&$select=id,displayName,status,createdDateTime",
+        "name": "security-attack-simulations",
+        "title": "Attack simulations",
+        "description": "Security awareness simulations.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/security/attackSimulation/simulations?$top=50&$select=id,displayName,status,createdDateTime",
+        "name": "security-attack-simulations",
+        "title": "Attack simulations",
+        "description": "Security awareness simulations.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/alerts?$top={top}&$filter=severity eq '{severity}'&$select=id,title,severity,status,createdDateTime,assignedTo,category,incidentId",
+        "name": "security-alerts-by-severity",
+        "title": "Security alerts by severity",
+        "description": "Lists recent security alerts filtered by severity, returning only essential fields.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/alerts/{alertId}?$select=id,title,description,severity,status,assignedTo,createdDateTime,lastUpdateDateTime,incidentId,alertWebUrl",
+        "name": "security-alert-details",
+        "title": "Security alert details",
+        "description": "Retrieves a specific alert with key details and related incident link.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/incidents?$top={top}&$filter=status eq '{status}'&$select=id,displayName,status,incidentWebUrl",
+        "name": "security-incidents-by-status",
+        "title": "Security incidents by status",
+        "description": "Lists incidents with their names, status, timestamps, and link.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/secureScores?$top={top}&$select=id,createdDateTime,currentScore,maxScore",
+        "name": "secure-scores",
+        "title": "Secure scores",
+        "description": "Lists secure score snapshots with date and score values.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/secureScoreControlProfiles?$filter=category eq '{category}'&$select=id,controlName,controlCategory,actionType,implementationCost,actionUrl",
+        "name": "secure-score-controls-by-category",
+        "title": "Secure score controls by category",
+        "description": "Retrieves controls filtered by category with name, cost, and action URL.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/threatIndicators?$top={top}&$filter=indicatorType eq '{type}'&$select=id,indicatorType,threatType,displayName,createdDateTime",
+        "name": "threat-indicators-by-type",
+        "title": "Threat indicators by type",
+        "description": "Lists threat indicators by type with minimal metadata.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/alerts_v2?$top={top}&$select={select}&$filter={filter}",
+        "name": "alerts-v2-list",
+        "title": "List alerts (v2) with filter",
+        "description": "Generic OData filter (e.g., severity eq 'high' and createdDateTime ge 2025-08-01T00:00:00Z). If no filter, pass 1 eq 1. Combine $filter terms as needed.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/alerts_v2/{alertId}?$select=id,title,description,severity,status,assignedTo,createdDateTime,lastUpdateDateTime,incidentId,alertWebUrl,incidentWebUrl",
+        "name": "alert-v2-details",
+        "title": "Alert details (v2, v1.0)",
+        "description": "Fetch a specific alert_v2 by id.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/incidents?$top={top}&$select={select}&$filter={filter}",
+        "name": "incidents-list",
+        "title": "List incidents with filter",
+        "description": "Use OData filter (e.g., status eq 'active'). If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/incidents/{incidentId}?$select=id,displayName,severity,status,classifications,determinations,createdDateTime,lastUpdateDateTime,incidentWebUrl",
+        "name": "incident-details",
+        "title": "Incident details",
+        "description": "Fetch a specific incident by id.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/auditLogs/signIns?$top={top}&$select={select}&$filter={filter}",
+        "name": "signins-list",
+        "title": "List sign-ins with filter",
+        "description": "Recommended to include a time window in $filter. Example: createdDateTime ge 2025-08-17T00:00:00Z and conditionalAccessStatus eq 'failure'. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/auditLogs/directoryAudits?$top={top}&$select={select}&$filter={filter}",
+        "name": "directory-audits-list",
+        "title": "List directory audit events with filter",
+        "description": "Example filters: activityDateTime ge <UTC> or initiatedBy/user/id eq '<objectId>'. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/auditLogs/provisioning?$top={top}&$select={select}&$filter={filter}",
+        "name": "provisioning-events-list",
+        "title": "List provisioning events with filter",
+        "description": "Example filters: activityDateTime ge <UTC>, statusInfo/status eq 'failure'. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityProtection/riskyUsers?$top={top}&$select={select}&$filter={filter}",
+        "name": "risky-users-list",
+        "title": "List risky users with filter",
+        "description": "Example filter: riskLevel eq 'high'. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityProtection/riskDetections?$top={top}&$select={select}&$filter={filter}",
+        "name": "risk-detections-list",
+        "title": "List risk detections with filter",
+        "description": "Example filter: detectedDateTime ge <UTC> and riskLevel eq 'high'. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/reports/authenticationMethods/userRegistrationDetails?$top={top}&$select={select}&$filter={filter}",
+        "name": "user-registration-details-list",
+        "title": "List user registration details with filter",
+        "description": "Example filter: isMfaRegistered eq true. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/reports/authenticationMethods/usersRegisteredByMethod(includedUserTypes='{includedUserTypes}',includedUserRoles='{includedUserRoles}')",
+        "name": "users-registered-by-method",
+        "title": "Users registered by method (function)",
+        "description": "Function parameters required (e.g., 'all','all'). OData $filter is not supported; $top/$skip may be limited.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/secureScores?$top={top}&$select={select}&$filter={filter}",
+        "name": "secure-scores-list",
+        "title": "List secure scores with filter",
+        "description": "Typical usage is just $top and $select. If no filter, pass 1 eq 1; filtering options are limited on this endpoint.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/secureScoreControlProfiles?$select={select}&$filter={filter}",
+        "name": "secure-score-controls-list",
+        "title": "List secure score control profiles with filter",
+        "description": "Example filter: controlCategory eq 'Identity'. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/deviceManagement/managedDevices?$top={top}&$select={select}&$filter={filter}",
+        "name": "managed-devices-list",
+        "title": "List managed devices with filter",
+        "description": "Example filter: operatingSystem eq 'Windows'. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/deviceManagement/deviceCompliancePolicies/{policyId}",
+        "name": "device-compliance-policy-details",
+        "title": "Device compliance policy details",
+        "description": "Fetch policy details by id.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/roleManagement/directory/roleAssignments?$top={top}&$select={select}&$filter={filter}",
+        "name": "role-assignments-list",
+        "title": "List role assignments with filter",
+        "description": "Example filter: principalId eq '{objectId}' or roleDefinitionId eq '{roleId}'. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityGovernance/roleManagementAlerts/alerts?$top={top}&$filter={filter}&$expand={expand}",
+        "name": "pim-role-management-alerts-list",
+        "title": "List PIM role management alerts (beta)",
+        "description": "Common: $filter=scopeId eq '/' and scopeType eq 'DirectoryRole'. $expand=alertDefinition,alertIncidents. Some $expand combinations cannot be used with all $selects.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/security/attackSimulation/simulations?$top={top}&$select={select}&$filter={filter}",
+        "name": "attack-simulations-list",
+        "title": "List attack simulations with filter",
+        "description": "Example filter: createdDateTime ge <UTC>. If no filter, pass 1 eq 1.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": [
+      {
+        "prompt": "List the most recent high severity security alerts. Show alert title, status, assigned analyst, and creation date.",
+        "template": {
+          "name": "list-high-severity-alerts",
+          "title": "List high severity alerts",
+          "description": "Lists recent security alerts with high severity, showing key triage details.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Show details for the security alert with ID {alertId}. Include its title, description, status, incident link, and timestamps.",
+        "template": {
+          "name": "get-alert-details",
+          "title": "Get alert details",
+          "description": "Fetches detailed info for a given security alert by its ID.",
+          "arguments": [
+            {
+              "name": "alertId",
+              "description": "The unique identifier of the security alert.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "List all security incidents that are currently active. For each incident, show its name, status, and when it was first and last active.",
+        "template": {
+          "name": "list-active-incidents",
+          "title": "List active incidents",
+          "description": "Shows currently active security incidents with their names, status, and activity timestamps.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Show my organization's Secure Score over the last 7 days, including current and maximum score for each day.",
+        "template": {
+          "name": "show-secure-score-trend",
+          "title": "Show secure score trend",
+          "description": "Displays the Secure Score trend for the last 7 days, including score values and dates.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "List all Secure Score controls for the 'Identity' category, including control name, action type, and implementation cost.",
+        "template": {
+          "name": "list-identity-controls",
+          "title": "List identity controls",
+          "description": "Lists all Secure Score controls in the Identity category, showing control name, action type, and cost.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Show the 10 most recent threat indicators of type 'ip'. Include each indicator's display name, threat type, and when it was created.",
+        "template": {
+          "name": "list-recent-ip-threat-indicators",
+          "title": "List recent IP threat indicators",
+          "description": "Shows the 10 latest threat indicators of type IP, with display name, threat type, and creation time.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "List all Secure Score controls where the recommended action type is 'Configuration'. Show the control name and action URL.",
+        "template": {
+          "name": "list-configuration-controls",
+          "title": "List configuration controls",
+          "description": "Lists all Secure Score controls where the action type is Configuration, showing name and direct action link.",
+          "arguments": []
+        }
+      }
+    ]
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/IdentityRiskyUser.ReadWrite.All https://graph.microsoft.com/IdentityRiskEvent.ReadWrite.All https://graph.microsoft.com/UserAuthenticationMethod.ReadWrite.All https://graph.microsoft.com/SecurityActions.ReadWrite.All https://graph.microsoft.com/SecurityEvents.ReadWrite.All https://graph.microsoft.com/ThreatIndicators.Read.All https://graph.microsoft.com/ThreatIntelligence.Read.All https://graph.microsoft.com/AttackSimulation.ReadWrite.All https://graph.microsoft.com/DeviceManagementConfiguration.ReadWrite.All https://graph.microsoft.com/AuditLog.Read.All https://graph.microsoft.com/SecurityAlert.ReadWrite.All https://graph.microsoft.com/RoleManagementAlert.ReadWrite.Directory https://graph.microsoft.com/DeviceManagementManagedDevices.ReadWrite.All https://graph.microsoft.com/SecurityIncident.ReadWrite.All https://graph.microsoft.com/AuditLogsQuery.Read.All https://graph.microsoft.com/RoleManagement.Read.Directory"
+  }
+}
