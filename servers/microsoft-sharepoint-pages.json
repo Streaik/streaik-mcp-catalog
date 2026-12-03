@@ -1,0 +1,82 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-SharePointPages",
+    "title": "Microsoft SharePoint Pages",
+    "version": "1.0.0",
+    "description": "Create, edit, publish, and delete modern SharePoint site pages.",
+    "websiteUrl": "https://sharepoint.microsoft.com",
+    "icons": [
+      {
+        "src": "https://cdn.worldvectorlogo.com/logos/microsoft-office-sharepoint-2018-present--1.svg"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-sharepoint-pages"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/pages/microsoft.graph.sitePage",
+        "name": "sharepoint-pages",
+        "title": "List SharePoint pages",
+        "description": "Lists modern SharePoint site pages.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/pages/{pageId}/microsoft.graph.sitePage?$expand=canvasLayout,webParts",
+        "name": "sharepoint-page",
+        "title": "Get SharePoint page",
+        "description": "Gets a modern SharePoint page with its canvas layout and web parts.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/pages/{pageId}/microsoft.graph.sitePage/webParts",
+        "name": "sharepoint-page-web-parts",
+        "title": "List SharePoint page web parts",
+        "description": "Lists all web parts on a modern SharePoint page.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/pages/{pageId}/microsoft.graph.sitePage/canvasLayout",
+        "name": "sharepoint-page-canvas",
+        "title": "Get SharePoint page canvas",
+        "description": "Gets the canvas layout and page content structure for a modern SharePoint page.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.ReadWrite.All"
+  }
+}

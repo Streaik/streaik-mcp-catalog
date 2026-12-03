@@ -29,6 +29,9 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-Groups', ['/microsoft-groups']],
   ['invalid.default-mcp-host/Microsoft-Planner', ['/microsoft-planner']],
   ['invalid.default-mcp-host/Microsoft-Workbooks', ['/microsoft-workbooks']],
+  ['invalid.default-mcp-host/Microsoft-Sites', ['/microsoft-sites']],
+  ['invalid.default-mcp-host/Microsoft-SharePointPages', ['/microsoft-sharepoint-pages']],
+  ['invalid.default-mcp-host/Microsoft-Contacts', ['/microsoft-contacts']],
   ['invalid.default-mcp-host/OneDrive-SkillsEditor', ['/onedrive-skills-editor']],
   ['invalid.default-mcp-host/SharePoint', ['/sharepoint']],
 ]);

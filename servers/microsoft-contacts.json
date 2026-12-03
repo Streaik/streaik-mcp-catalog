@@ -1,0 +1,97 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Contacts",
+    "title": "Microsoft Contacts",
+    "version": "1.0.0",
+    "description": "Access and search your Outlook contacts and contact folders.",
+    "websiteUrl": "https://outlook.office.com/people",
+    "icons": [
+      {
+        "src": "https://www.ek.co/wp-content/uploads/2025/04/outlooklogo.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-contacts"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/me/contacts",
+        "name": "my-contacts",
+        "title": "List my contacts",
+        "description": "Lists all contacts in the signed-in user's default contacts folder.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/me/contactFolders",
+        "name": "my-contact-folders",
+        "title": "List my contact folders",
+        "description": "Lists all contact folders for the signed-in user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/contactFolders/{folderId}/contacts",
+        "name": "contacts-in-folder",
+        "title": "List contacts in Folder",
+        "description": "Lists all contacts in a specific contact folder by folder ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/contacts/{contactId}",
+        "name": "get-contact",
+        "title": "Get contact details",
+        "description": "Gets the details of a specific contact by contact ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/contactFolders/{folderId}",
+        "name": "get-contact-folder",
+        "title": "Get contact folder details",
+        "description": "Gets the details of a specific contact folder by folder ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Contacts.ReadWrite https://graph.microsoft.com/Contacts.ReadWrite.Shared"
+  }
+}
