@@ -1,0 +1,131 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Taxonomy",
+    "title": "Microsoft SharePoint Taxonomy",
+    "version": "1.0.0",
+    "description": "Read and manage SharePoint taxonomy term sets and terms.",
+    "websiteUrl": "https://admin.microsoft.com/sharepoint",
+    "icons": [
+      {
+        "src": "https://cdn.worldvectorlogo.com/logos/microsoft-office-sharepoint-2018-present--1.svg"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-taxonomy"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/termStore/groups?$select=id,displayName,description,scope,parentSiteId",
+        "name": "taxonomy-groups",
+        "title": "Taxonomy groups",
+        "description": "List groups in the tenant SharePoint taxonomy term store.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/termStore/sets?$select=id,localizedNames,description,createdDateTime",
+        "name": "taxonomy-term-sets",
+        "title": "Taxonomy term sets",
+        "description": "List term sets in the tenant SharePoint taxonomy term store.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/termStore/groups/{groupId}?$select=id,displayName,description,scope,parentSiteId",
+        "name": "taxonomy-group",
+        "title": "Taxonomy group",
+        "description": "Get a taxonomy group by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/termStore/groups/{groupId}/sets?$select=id,localizedNames,description,createdDateTime",
+        "name": "taxonomy-group-term-sets",
+        "title": "Taxonomy group term sets",
+        "description": "List term sets in a taxonomy group.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/termStore/sets/{setId}?$select=id,localizedNames,description,createdDateTime",
+        "name": "taxonomy-term-set",
+        "title": "Taxonomy term set",
+        "description": "Get a taxonomy term set by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/termStore/sets/{setId}/terms?$select=id,labels,descriptions,createdDateTime,lastModifiedDateTime",
+        "name": "taxonomy-terms",
+        "title": "Taxonomy terms",
+        "description": "List top-level terms in a taxonomy term set.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/termStore/sets/{setId}/terms/{termId}?$select=id,labels,descriptions,createdDateTime,lastModifiedDateTime",
+        "name": "taxonomy-term",
+        "title": "Taxonomy term",
+        "description": "Get a taxonomy term by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/termStore/sets/{setId}/terms/{termId}/children?$select=id,labels,descriptions,createdDateTime,lastModifiedDateTime",
+        "name": "taxonomy-child-terms",
+        "title": "Taxonomy child terms",
+        "description": "List direct children of a taxonomy term.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/TermStore.ReadWrite.All"
+  }
+}

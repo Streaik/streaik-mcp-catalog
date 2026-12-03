@@ -1,0 +1,71 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-OnlineMeetings",
+    "title": "Microsoft Online Meetings",
+    "version": "1.0.0",
+    "description": "Read and create Microsoft Teams online meetings for the signed-in user.",
+    "websiteUrl": "https://teams.microsoft.com",
+    "icons": [
+      {
+        "src": "https://www.computerhope.com/jargon/m/microsoft-teams.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-online-meetings"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/me/onlineMeetings?$top=100&$select=id,subject,startDateTime,endDateTime,joinWebUrl,joinMeetingId,videoTeleconferenceId,createdDateTime",
+        "name": "my-online-meetings",
+        "title": "My online meetings (top 100)",
+        "description": "Lists Microsoft Teams online meetings organized by the signed-in user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/onlineMeetings/{meetingId}?$select=id,subject,startDateTime,endDateTime,joinWebUrl,joinMeetingId,videoTeleconferenceId,createdDateTime",
+        "name": "online-meeting-details",
+        "title": "Online meeting details",
+        "description": "Get an online meeting by ID before updating or deleting it.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/onlineMeetings/{onlineMeetingId}",
+        "name": "my-online-meeting",
+        "title": "Get my online meeting",
+        "description": "Gets an online meeting organized by the signed-in user using its Microsoft Graph meeting ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/OnlineMeetings.ReadWrite"
+  }
+}

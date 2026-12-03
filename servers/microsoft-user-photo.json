@@ -1,0 +1,58 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-UserPhoto",
+    "title": "Microsoft User Photo",
+    "version": "1.0.0",
+    "description": "Get the current user profile photo or another user's photo from Microsoft.",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-user-photo"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/me/photo/$value",
+        "name": "graph-me-photo",
+        "title": "My profile photo",
+        "description": "The profile photo of the signed-in user as an image.",
+        "mimeType": "image/jpeg",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userId}/photo/$value",
+        "name": "graph-user-photo-by-id",
+        "title": "User profile photo by ID",
+        "description": "The profile photo of a Microsoft Entra ID user as an image.",
+        "mimeType": "image/jpeg",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/User.ReadBasic.All https://graph.microsoft.com/Files.ReadWrite"
+  }
+}
