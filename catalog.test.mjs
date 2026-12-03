@@ -14,6 +14,10 @@ const expected = new Map([
   ['invalid.default-mcp-host/ModelContext-Utils', ['/modelcontext-utils']],
   ['invalid.default-mcp-host/Rijksoverheid-Omgevingsinformatie', ['/rijksoverheid-omgevingsinformatie', 'X-Api-Key']],
   ['invalid.default-mcp-host/Rijksoverheid-RuimtelijkePlannen', ['/rijksoverheid-ruimtelijke-plannen', 'X-Api-Key']],
+  ['invalid.default-mcp-host/EuropeanCentralBank', ['/european-central-bank']],
+  ['invalid.default-mcp-host/EPOnline', ['/ep-online', 'Authorization']],
+  ['invalid.default-mcp-host/TweedeKamer', ['/tweede-kamer']],
+  ['invalid.default-mcp-host/Stedin-eKlok', ['/stedin-eklok']],
   ['invalid.default-mcp-host/Microsoft-OutlookCalendar', ['/microsoft-outlook-calendar']],
   ['invalid.default-mcp-host/Microsoft-OutlookCalendarPermissions', ['/microsoft-outlook-calendar-permissions']],
   ['invalid.default-mcp-host/Microsoft-OutlookCategories', ['/microsoft-outlook-categories']],
@@ -65,7 +69,8 @@ test('catalog carries one complete registry document per built-in route', () => 
     const memory = path === '/onedrive-memory';
     const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory;
     const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
-    const hasInstructions = drive || skillsEditor || memory || path === '/microsoft-workbooks' || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
+    const hasInstructions = drive || skillsEditor || memory ||
+      ['/microsoft-workbooks', '/modelcontext-utils', '/tweede-kamer', '/stedin-eklok'].includes(path) || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
     assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph || classic ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
     if (graph) {
@@ -110,11 +115,14 @@ test('headers declare required secret inputs, without publishing credential valu
     const [header] = headers;
     assert.equal(header.name, expectedHeader);
     if (header.name === 'Authorization') {
+      const epOnline = server.name.endsWith('/EPOnline');
+      const variable = epOnline ? 'ep_online_api_key' : 'openai_api_key';
       assert.equal(header.isRequired, true);
-      assert.equal(header.value, 'Bearer {openai_api_key}');
+      if (epOnline) assert.equal(header.isSecret, true);
+      assert.equal(header.value, `${epOnline ? '' : 'Bearer '}{${variable}}`);
       assert.ok(!('default' in header) && !('choices' in header));
-      assert.deepEqual(Object.keys(header.variables), ['openai_api_key']);
-      assertSecretInput(header.variables.openai_api_key);
+      assert.deepEqual(Object.keys(header.variables), [variable]);
+      assertSecretInput(header.variables[variable]);
     } else if (header.name === 'X-Api-Key') {
       assert.equal(header.isRequired, true);
       assert.equal(header.isSecret, true);
