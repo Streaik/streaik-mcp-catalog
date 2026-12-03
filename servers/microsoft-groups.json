@@ -1,0 +1,95 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Groups",
+    "title": "Microsoft Groups",
+    "websiteUrl": "https://www.microsoft.com/microsoft-365/business/microsoft-365-groups",
+    "version": "1.0.0",
+    "description": "Explore Microsoft 365 and security groups, including their members and owners.",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-groups"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/groups?$top=100&$select=id,displayName,description,mail,mailEnabled,securityEnabled,groupTypes,visibility,createdDateTime",
+        "name": "groups",
+        "title": "Groups (top 100)",
+        "description": "Lists Microsoft 365 groups and security groups with their principal directory properties.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}?$select=id,displayName,description,mail,mailEnabled,securityEnabled,groupTypes,visibility,createdDateTime",
+        "name": "group",
+        "title": "Get group",
+        "description": "Gets a Microsoft 365 group or security group by directory object ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}/members?$top=100&$select=id,displayName,userPrincipalName,mail",
+        "name": "group-members",
+        "title": "Get group members",
+        "description": "Lists the direct members of a group.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}/owners?$top=100&$select=id,displayName,userPrincipalName,mail",
+        "name": "group-owners",
+        "title": "Get group owners",
+        "description": "Lists the directory objects that own a group.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}/transitiveMembers?$top=100&$select=id,displayName,userPrincipalName,mail",
+        "name": "group-transitive-members",
+        "title": "Get transitive group members",
+        "description": "Lists direct and nested group members transitively.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Group.Read.All https://graph.microsoft.com/GroupMember.Read.All"
+  }
+}

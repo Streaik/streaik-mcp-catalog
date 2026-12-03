@@ -1,0 +1,81 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Lists",
+    "title": "Microsoft Lists",
+    "version": "1.0.0",
+    "description": "Create, update and organize Microsoft Lists to track work and workflows.",
+    "icons": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Microsoft_Lists_%282020-present%29.svg/3840px-Microsoft_Lists_%282020-present%29.svg.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-lists"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/lists?$select=id,displayName,webUrl",
+        "name": "get-all-lists-in-site",
+        "title": "Get all lists in site",
+        "description": "Returns all Microsoft Lists in the site, including their name and web URL. Only key properties.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/lists/{listId}?$select=id,displayName,description,webUrl,createdDateTime,lastModifiedDateTime",
+        "name": "get-list-details",
+        "title": "Get list details",
+        "description": "Gets the most relevant details for a single Microsoft List.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/lists/{listId}/columns?$select=id,name,displayName,description,required,readOnly,type",
+        "name": "get-list-columns",
+        "title": "Get list columns",
+        "description": "Returns all column definitions for the list, showing only the relevant info.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/lists/{listId}/columns/{columnId}?$select=id,name,displayName,description,required,readOnly,type,choice",
+        "name": "get-list-column-details",
+        "title": "Get list column details",
+        "description": "Get a Microsoft List column by ID before updating or deleting it.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.ReadWrite.All https://graph.microsoft.com/Sites.Manage.All"
+  }
+}

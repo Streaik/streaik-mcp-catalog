@@ -1,0 +1,57 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-ListItems",
+    "title": "Microsoft List Items",
+    "version": "1.0.0",
+    "description": "Create, update and organize Microsoft Lists items to track work and workflows.",
+    "icons": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Microsoft_Lists_%282020-present%29.svg/3840px-Microsoft_Lists_%282020-present%29.svg.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-list-items"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/lists/{listId}/items?$expand=fields($select=Title,ID,Created,Modified,Author,Editor)&$select=id,createdDateTime,lastModifiedDateTime",
+        "name": "get-all-list-items",
+        "title": "Get all list items",
+        "description": "Returns all list items (rows) with just the core field values (Title, Created, etc.). No bloat.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/sites/{siteId}/lists/{listId}/items/{itemId}?$expand=fields($select=Title,ID,Created,Modified,Author,Editor)&$select=id,createdDateTime,lastModifiedDateTime",
+        "name": "get-list-item-details",
+        "title": "Get list item details",
+        "description": "Fetches a single list item with just the essentials: main fields, timestamps, and author/editor.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.ReadWrite.All https://graph.microsoft.com/Sites.Manage.All"
+  }
+}
