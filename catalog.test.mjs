@@ -44,6 +44,10 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-Applications', ['/microsoft-applications']],
   ['invalid.default-mcp-host/Microsoft-Licensing', ['/microsoft-licensing']],
   ['invalid.default-mcp-host/Microsoft-MyAuthenticationMethods', ['/microsoft-my-authentication-methods']],
+  ['invalid.default-mcp-host/Microsoft-IdentityProtection', ['/microsoft-identity-protection']],
+  ['invalid.default-mcp-host/Microsoft-IdentityGovernance', ['/microsoft-identity-governance']],
+  ['invalid.default-mcp-host/Microsoft-Purview-eDiscovery', ['/microsoft-purview-ediscovery']],
+  ['invalid.default-mcp-host/Microsoft-RecordsManagement', ['/microsoft-records-management']],
   ['invalid.default-mcp-host/Microsoft-OneNote', ['/microsoft-onenote']],
   ['invalid.default-mcp-host/Microsoft-OneDrive', ['/microsoft-onedrive']],
   ['invalid.default-mcp-host/Microsoft-OneDriveSharing', ['/microsoft-onedrive-sharing']],
@@ -94,13 +98,14 @@ test('catalog carries one complete registry document per built-in route', () => 
     const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory || agentEditor;
     const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
     const hasInstructions = drive || skillsEditor || memory || agentEditor || path === '/google-agents' ||
-      ['/microsoft-workbooks', '/modelcontext-utils', '/tweede-kamer', '/stedin-eklok'].includes(path) || path.startsWith('/rijksoverheid-');
+      ['/microsoft-workbooks', '/microsoft-purview-ediscovery', '/microsoft-records-management', '/modelcontext-utils',
+        '/tweede-kamer', '/stedin-eklok'].includes(path) || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
     assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph || classic || vault ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
     if (vault) assert.deepEqual(obo, { '.vault.azure.net': 'https://vault.azure.net/.default' });
     if (graph) {
       assert.deepEqual(Object.keys(obo), ['graph.microsoft.com']);
-      for (const scope of obo['graph.microsoft.com'].split(' ')) assert.match(scope, /^https:\/\/graph\.microsoft\.com\/[A-Z][\w.]+$/);
+      for (const scope of obo['graph.microsoft.com'].split(' ')) assert.match(scope, /^https:\/\/graph\.microsoft\.com\/[A-Za-z][\w.]+$/);
     }
     if (classic) {
       assert.deepEqual(obo, { '.sharepoint.com': 'https://{tenantName}.sharepoint.com/.default' });

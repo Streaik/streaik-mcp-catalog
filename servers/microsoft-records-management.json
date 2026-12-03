@@ -1,0 +1,69 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-RecordsManagement",
+    "title": "Microsoft Purview Records Management",
+    "version": "1.0.0",
+    "description": "Read and manage Microsoft Purview retention labels through delegated Microsoft Graph.",
+    "websiteUrl": "https://purview.microsoft.com",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-records-management"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/v1.0/security/labels/retentionLabels?$select=id,displayName,descriptionForUsers,descriptionForAdmins,behaviorDuringRetentionPeriod,actionAfterRetentionPeriod,retentionTrigger,retentionDuration,isInUse",
+        "name": "List Purview retention labels",
+        "description": "Lists Microsoft Purview retention labels and their retention behavior.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/security/labels/retentionLabels/{labelId}",
+        "name": "Get Purview retention label",
+        "description": "Retrieves one Microsoft Purview retention label before it is changed or deleted.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/security/labels/retentionLabels/{labelId}/descriptors",
+        "name": "Get Purview retention-label descriptors",
+        "description": "Retrieves authority, citation, department, file-plan reference, and category descriptors associated with a retention label.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/RecordsManagement.ReadWrite.All"
+  },
+  "instructions": "Use ReadResource with the supplied Microsoft Graph resources to list or inspect retention labels. Use tools only to create, update, or delete labels."
+}

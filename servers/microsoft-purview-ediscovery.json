@@ -1,0 +1,80 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Purview-eDiscovery",
+    "title": "Microsoft Purview eDiscovery",
+    "version": "1.0.0",
+    "description": "Read and manage Microsoft Purview eDiscovery cases through delegated Microsoft Graph.",
+    "websiteUrl": "https://purview.microsoft.com",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-purview-ediscovery"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases?$select=id,displayName,description,status,externalId,createdDateTime,lastModifiedDateTime&$orderby=lastModifiedDateTime desc",
+        "name": "List Purview eDiscovery cases",
+        "description": "Lists Microsoft Purview eDiscovery cases with their core metadata and status.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{caseId}",
+        "name": "Get Purview eDiscovery case",
+        "description": "Retrieves one Microsoft Purview eDiscovery case by ID before it is changed or deleted.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{caseId}/custodians",
+        "name": "List eDiscovery case custodians",
+        "description": "Lists custodians belonging to one Microsoft Purview eDiscovery case.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases/{caseId}/searches",
+        "name": "List eDiscovery case searches",
+        "description": "Lists searches belonging to one Microsoft Purview eDiscovery case.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/eDiscovery.ReadWrite.All"
+  },
+  "instructions": "Use ReadResource with the supplied Microsoft Graph resources to list or inspect eDiscovery cases. Use tools only to create, update, or delete cases."
+}

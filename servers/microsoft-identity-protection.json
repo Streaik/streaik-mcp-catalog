@@ -1,0 +1,95 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-IdentityProtection",
+    "title": "Microsoft Identity Protection",
+    "version": "1.0.0",
+    "description": "Review Microsoft Entra risky users and identity risk detections.",
+    "websiteUrl": "https://entra.microsoft.com",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-identity-protection"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/identityProtection/riskyUsers?$top=100&$select=id,userDisplayName,userPrincipalName,riskLevel,riskState,riskDetail,riskLastUpdatedDateTime",
+        "name": "risky-users",
+        "title": "Risky users (top 100)",
+        "description": "Lists Microsoft Entra users whose accounts are currently or recently at risk.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/identityProtection/riskDetections?$top=100&$select=id,detectedDateTime,riskEventType,riskLevel,riskState,riskDetail,userDisplayName,userPrincipalName,ipAddress,location",
+        "name": "risk-detections",
+        "title": "Risk detections (top 100)",
+        "description": "Lists Microsoft Entra identity risk detections.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityProtection/riskyUsers/{riskyUserId}",
+        "name": "risky-user",
+        "title": "Get risky user",
+        "description": "Gets a risky user by directory object ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityProtection/riskDetections/{riskDetectionId}",
+        "name": "risk-detection",
+        "title": "Get risk detection",
+        "description": "Gets an identity risk detection by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityProtection/riskyUsers?$filter=riskLevel eq '{riskLevel}'&$top=100",
+        "name": "risky-users-by-risk-level",
+        "title": "Get risky users by risk level",
+        "description": "Lists risky users filtered by a Graph risk level, such as low, medium, high, hidden, or none.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/IdentityRiskyUser.Read.All https://graph.microsoft.com/IdentityRiskEvent.Read.All"
+  }
+}

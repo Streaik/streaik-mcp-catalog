@@ -1,0 +1,131 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-IdentityGovernance",
+    "title": "Microsoft Identity Governance",
+    "version": "1.0.0",
+    "description": "Review access reviews and entitlement-management access packages in Microsoft Entra.",
+    "websiteUrl": "https://entra.microsoft.com",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-identity-governance"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/identityGovernance/accessReviews/definitions?$top=100&$select=id,displayName,status,createdDateTime,lastModifiedDateTime",
+        "name": "access-review-definitions",
+        "title": "Access review definitions (top 100)",
+        "description": "Lists Microsoft Entra access review definitions.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackages?$top=100&$select=id,displayName,description,createdDateTime,modifiedDateTime,isHidden",
+        "name": "access-packages",
+        "title": "Access packages (top 100)",
+        "description": "Lists entitlement-management access packages.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/catalogs?$top=100&$select=id,displayName,description,state,isExternallyVisible,createdDateTime,modifiedDateTime",
+        "name": "access-package-catalogs",
+        "title": "Access package catalogs (top 100)",
+        "description": "Lists entitlement-management catalogs.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityGovernance/accessReviews/definitions/{accessReviewDefinitionId}",
+        "name": "access-review-definition",
+        "title": "Get access review definition",
+        "description": "Gets an access review definition by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityGovernance/accessReviews/definitions/{accessReviewDefinitionId}/instances?$top=100",
+        "name": "access-review-instances",
+        "title": "Get access review instances",
+        "description": "Lists the access review instances for a definition.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackages/{accessPackageId}",
+        "name": "access-package",
+        "title": "Get access package",
+        "description": "Gets an entitlement-management access package by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentPolicies?$filter=accessPackageId eq '{accessPackageId}'&$top=100",
+        "name": "access-package-assignment-policies",
+        "title": "Get access package assignment policies",
+        "description": "Lists assignment policies for an entitlement-management access package.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/catalogs/{catalogId}",
+        "name": "access-package-catalog",
+        "title": "Get access package catalog",
+        "description": "Gets an entitlement-management catalog by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/AccessReview.Read.All https://graph.microsoft.com/EntitlementManagement.Read.All"
+  }
+}
