@@ -49,6 +49,9 @@ const expected = new Map([
   ['invalid.default-mcp-host/OneDrive-SkillsEditor', ['/onedrive-skills-editor']],
   ['invalid.default-mcp-host/OneDrive-Memory', ['/onedrive-memory']],
   ['invalid.default-mcp-host/SharePoint', ['/sharepoint']],
+  ['invalid.default-mcp-host/OpenXML-Excel', ['/openxml-excel']],
+  ['invalid.default-mcp-host/OpenXML-Word', ['/openxml-word']],
+  ['invalid.default-mcp-host/OpenXML-PowerPoint', ['/openxml-powerpoint']],
 ]);
 
 test('catalog carries one complete registry document per built-in route', () => {
@@ -60,7 +63,7 @@ test('catalog carries one complete registry document per built-in route', () => 
     const drive = path === '/microsoft-onedrive' || path === '/sharepoint';
     const skillsEditor = path === '/onedrive-skills-editor';
     const memory = path === '/onedrive-memory';
-    const graph = path.startsWith('/microsoft-') || drive || skillsEditor || memory;
+    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory;
     const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
     const hasInstructions = drive || skillsEditor || memory || path === '/microsoft-workbooks' || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);

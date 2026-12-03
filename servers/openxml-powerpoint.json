@@ -1,0 +1,28 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/OpenXML-PowerPoint",
+    "title": "OpenXML PowerPoint",
+    "description": "Create and edit PowerPoint slides: add images, shapes, charts and tables.",
+    "version": "1.0.0",
+    "icons": [
+      {
+        "src": "https://static.vecteezy.com/system/resources/thumbnails/027/179/348/small/microsoft-power-point-icon-logo-symbol-free-png.png"
+      }
+    ],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/openxml-powerpoint"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.ReadWrite.All"
+  }
+}
