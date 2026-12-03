@@ -1,0 +1,70 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-OutlookCalendarGroups",
+    "title": "Microsoft Outlook Calendar Groups",
+    "version": "1.0.0",
+    "websiteUrl": "https://outlook.office.com/calendar",
+    "description": "Read and manage personal Outlook calendar groups; Microsoft 365 Groups are intentionally excluded.",
+    "icons": [
+      {
+        "src": "https://www.ek.co/wp-content/uploads/2025/04/outlooklogo.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-outlook-calendar-groups"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/me/calendarGroups?$select=id,name,classId,changeKey",
+        "name": "outlook-calendar-groups",
+        "title": "Personal Outlook calendar groups",
+        "description": "List personal Outlook calendar groups. These are not Microsoft 365 Groups.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/me/calendarGroups/{calendarGroupId}?$select=id,name,classId,changeKey",
+        "name": "outlook-calendar-group",
+        "title": "Personal Outlook calendar group",
+        "description": "Get one personal Outlook calendar group by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/me/calendarGroups/{calendarGroupId}/calendars?$select=id,name,color,hexColor,canEdit,canShare,canViewPrivateItems,isDefaultCalendar",
+        "name": "outlook-calendar-group-calendars",
+        "title": "Calendars in personal Outlook calendar group",
+        "description": "List calendars contained by a personal Outlook calendar group.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Calendars.ReadWrite"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-ProfileCard",
+    "title": "Microsoft 365 Profile Card",
+    "version": "1.0.0",
+    "description": "Read and manage the Microsoft Entra properties displayed on Microsoft 365 profile cards.",
+    "websiteUrl": "https://entra.microsoft.com",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-profile-card"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/admin/people/profileCardProperties",
+        "name": "microsoft-365-profile-card-properties",
+        "title": "Microsoft 365 profile card properties",
+        "description": "Lists the Microsoft Entra properties configured for Microsoft 365 profile cards.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/admin/people/profileCardProperties/{propertyId}",
+        "name": "microsoft-365-profile-card-property",
+        "title": "Microsoft 365 profile card property",
+        "description": "Gets one configured Microsoft 365 profile card property by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/PeopleSettings.ReadWrite.All"
+  }
+}

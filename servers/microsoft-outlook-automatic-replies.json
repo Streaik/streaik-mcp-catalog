@@ -1,0 +1,59 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-OutlookAutomaticReplies",
+    "title": "Microsoft Outlook Automatic Replies",
+    "version": "1.0.0",
+    "websiteUrl": "https://outlook.office.com/mail/options/mail/automaticReplies",
+    "description": "Configure and inspect automatic replies for the signed-in user's Outlook mailbox.",
+    "icons": [
+      {
+        "src": "https://www.ek.co/wp-content/uploads/2025/04/outlooklogo.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-outlook-automatic-replies"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/me/mailboxSettings?$select=automaticRepliesSetting",
+        "name": "my-outlook-automatic-replies",
+        "title": "My Outlook automatic replies",
+        "description": "Get the current automatic reply status, schedule, audience, and messages for the signed-in user's mailbox.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userId}/mailboxSettings?$select=automaticRepliesSetting",
+        "name": "outlook-automatic-replies-by-user",
+        "title": "Outlook automatic replies by user",
+        "description": "Get automatic reply settings for a mailbox the signed-in user is permitted to access.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/MailboxSettings.ReadWrite"
+  }
+}
