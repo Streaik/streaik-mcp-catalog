@@ -1,0 +1,96 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-SoftwareUpdates",
+    "title": "Microsoft Software Updates",
+    "version": "1.0.0",
+    "description": "View enterprise Windows update and device policy settings in Microsoft 365.",
+    "icons": [
+      {
+        "src": "https://garvis.ca/wp-content/uploads/2023/03/image-1.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-software-updates"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/deviceManagement/windowsUpdateForBusinessConfigurations",
+        "name": "windows-update-for-business-configurations",
+        "title": "List Windows Update for Business configurations",
+        "description": "Lists all Windows Update for Business configurations in Intune.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/deviceManagement/deviceCompliancePolicies",
+        "name": "device-compliance-policies",
+        "title": "List device compliance policies",
+        "description": "Lists all device compliance policies (including update-related) in Intune.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/deviceManagement/windowsUpdateForBusinessConfigurations/{configurationId}",
+        "name": "get-wufb-configuration",
+        "title": "Get Windows Update for Business configuration",
+        "description": "Gets the details of a specific Windows Update for Business configuration by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/deviceManagement/deviceCompliancePolicies/{policyId}",
+        "name": "get-device-compliance-policy",
+        "title": "Get device compliance policy",
+        "description": "Gets the details of a specific device compliance policy by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations/{configurationId}",
+        "name": "get-device-configuration",
+        "title": "Get device configuration",
+        "description": "Gets the details of a specific device configuration (including update settings) by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/DeviceManagementConfiguration.ReadWrite.All"
+  }
+}

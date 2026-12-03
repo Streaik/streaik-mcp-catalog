@@ -1,0 +1,96 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-DeviceUpdates",
+    "title": "Microsoft Device Updates",
+    "version": "1.0.0",
+    "description": "See which Windows updates are rolling out to your company’s devices.",
+    "icons": [
+      {
+        "src": "https://garvis.ca/wp-content/uploads/2023/03/image-1.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-device-updates"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/admin/windows/updates/catalog/entries",
+        "name": "update-catalog-entries",
+        "title": "List update catalog entries",
+        "description": "Lists all update catalog entries (quality, feature, drivers) available.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/admin/windows/updates/deployments",
+        "name": "list-deployments",
+        "title": "List deployments",
+        "description": "Lists all deployments of updates in Windows Updates.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/admin/windows/updates/catalog/entries/{catalogEntryId}",
+        "name": "get-catalog-entry",
+        "title": "Get update catalog entry",
+        "description": "Gets the details of a specific update catalog entry by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/admin/windows/updates/deployments/{deploymentId}",
+        "name": "get-deployment",
+        "title": "Get deployment details",
+        "description": "Gets details about a particular deployment by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/admin/windows/updates/deploymentAudiences/{audienceId}/applicableContent",
+        "name": "get-applicable-content",
+        "title": "Get applicable content for deployment audience",
+        "description": "Gets update content applicable to a given deployment audience.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/WindowsUpdates.ReadWrite.All"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-BrowserManagement",
+    "title": "Microsoft Browser Management",
+    "version": "1.0.0",
+    "description": "View browser site lists and settings to surface enterprise browser configurations.",
+    "icons": [
+      {
+        "src": "https://garvis.ca/wp-content/uploads/2023/03/image-1.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-browser-management"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/browserSiteLists",
+        "name": "all-browser-site-lists",
+        "title": "List browser site lists",
+        "description": "Lists all browser site lists configured in the tenant.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/browserSiteLists/{siteListId}",
+        "name": "get-browser-site-list",
+        "title": "Get browser site list",
+        "description": "Gets the details of a specific browser site list by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/browserSiteLists/{siteListId}/browserSites",
+        "name": "get-browser-sites-in-list",
+        "title": "List browser sites in site list",
+        "description": "Lists all browser sites under a specific browser site list.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/browserSiteLists/{siteListId}/browserSharedCookies",
+        "name": "get-browser-shared-cookies",
+        "title": "List shared cookies for site list",
+        "description": "Lists all browser-shared cookies for a specific site list.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/BrowserSiteLists.ReadWrite.All"
+  }
+}
