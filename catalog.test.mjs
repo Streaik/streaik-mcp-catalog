@@ -17,6 +17,8 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-OutlookCalendar', ['/microsoft-outlook-calendar']],
   ['invalid.default-mcp-host/Microsoft-OutlookMail', ['/microsoft-outlook-mail']],
   ['invalid.default-mcp-host/Microsoft-OneNote', ['/microsoft-onenote']],
+  ['invalid.default-mcp-host/Microsoft-OneDrive', ['/microsoft-onedrive']],
+  ['invalid.default-mcp-host/SharePoint', ['/sharepoint']],
 ]);
 
 test('catalog carries one complete registry document per built-in route', () => {
@@ -25,8 +27,9 @@ test('catalog carries one complete registry document per built-in route', () => 
   for (const entry of entries) {
     const { file, server, capabilities, obo } = entry;
     const [path] = expected.get(server.name);
-    const graph = path.startsWith('/microsoft-');
-    const hasInstructions = path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
+    const drive = path === '/microsoft-onedrive' || path === '/sharepoint';
+    const graph = path.startsWith('/microsoft-') || drive;
+    const hasInstructions = drive || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
     assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
     if (graph) {
@@ -124,7 +127,8 @@ test('ported capabilities match the AI Happey contracts, except omitted widgets'
     assert.deepEqual(capabilities.resources, (await optional('Resources.json', 'resources')).filter(resource => !resource.uri.startsWith('ui://')));
     assert.deepEqual(capabilities.resourceTemplates, await optional('ResourceTemplates.json', 'resourceTemplates'));
     assert.deepEqual(capabilities.prompts, await optional('Prompts.json', 'prompts'));
-    if (name === 'ModelContext-Utils' || name.startsWith('Rijksoverheid-'))
+    if (['Microsoft-OneDrive', 'SharePoint'].includes(name)) assert.deepEqual(obo, await load('Server.json', 'obo'));
+    if (instructions !== undefined)
       assert.equal(instructions, await load('Server.json', 'instructions'));
   }
 });
