@@ -3,7 +3,7 @@
     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
     "name": "invalid.default-mcp-host/Anthropic-Skills",
     "title": "Anthropic Skills",
-    "description": "List and inspect Anthropic skills without modifying them.",
+    "description": "List, inspect, deploy, version, and delete Anthropic skills.",
     "version": "1.0.0",
     "repository": {
       "source": "github",
@@ -32,8 +32,82 @@
     ]
   },
   "capabilities": {
-    "resources": [],
-    "resourceTemplates": [],
+    "resources": [
+      {
+        "uri": "https://api.anthropic.com/v1/skills",
+        "name": "list-anthropic-claude-skills",
+        "title": "List available Anthropic Claude skills",
+        "description": "List all available Anthropic Claude skills",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.anthropic.com/news/skills",
+        "name": "anthropic-agent-skills-overview",
+        "title": "Anthropic Agent Skills overview",
+        "description": "Announcement and overview of Agent Skills: what skills are, how they work, availability across products, and getting started resources.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+        "name": "anthropic-agent-skills-engineering-article",
+        "title": "Equipping agents for the real world with Agent Skills",
+        "description": "Engineering deep-dive into Skills format, progressive disclosure, code execution, best practices for development and evaluation, and security considerations.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/skills/{skill_id}",
+        "name": "skill-detail",
+        "title": "Get skill detail",
+        "description": "Returns basic information about a specific skill, including name, source (custom or system), and the latest version ID. Useful to check whether a skill exists and when it was last updated.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/skills/{skill_id}/versions?limit={limit}&page={page}",
+        "name": "skill-versions-list",
+        "title": "List skill versions",
+        "description": "Lists all available versions of a given skill, ordered by creation date. Ideal for retrieving version history or checking when changes were made. Use `limit` to control batch size and `page` for pagination.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/skills/{skill_id}/versions/{version}",
+        "name": "skill-version-detail",
+        "title": "Get skill version detail",
+        "description": "Returns detailed information about a specific skill version, including version ID, directory path, and description. Useful for inspecting metadata or reconstructing a specific release.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
     "prompts": []
   }
 }

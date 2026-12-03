@@ -1,0 +1,101 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Anthropic-Agents",
+    "title": "Anthropic Agents",
+    "description": "Create, update, archive, and manage Anthropic Managed Agents.",
+    "version": "1.0.0",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "icons": [
+      {
+        "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.74.0/light/claude-color.png"
+      }
+    ],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/anthropic-agents",
+        "headers": [
+          {
+            "name": "x-api-key",
+            "description": "Your Anthropic API key",
+            "format": "string",
+            "isRequired": true,
+            "isSecret": true,
+            "placeholder": "Enter your Anthropic API key"
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://api.anthropic.com/v1/agents",
+        "name": "anthropic-agents-list-example",
+        "title": "List Anthropic agents",
+        "description": "List Anthropic Managed Agents for the authenticated account.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/agents?created_at[gte]={created_at_gte}&created_at[lte]={created_at_lte}&include_archived={include_archived}&limit={limit}&page={page}",
+        "name": "anthropic-agents-list",
+        "title": "List Anthropic agents with filters",
+        "description": "List Anthropic Managed Agents with optional created_at filters, archive inclusion, and cursor pagination.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/agents/{agent_id}",
+        "name": "anthropic-agent-detail",
+        "title": "Get Anthropic agent detail",
+        "description": "Retrieve the latest version of an Anthropic Managed Agent by agent id.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/agents/{agent_id}?version={version}",
+        "name": "anthropic-agent-detail-versioned",
+        "title": "Get Anthropic agent detail by version",
+        "description": "Retrieve a specific version of an Anthropic Managed Agent by agent id and version number.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/agents/{agent_id}/versions?limit={limit}&page={page}",
+        "name": "anthropic-agent-versions",
+        "title": "List Anthropic agent versions",
+        "description": "List available versions of an Anthropic Managed Agent with cursor pagination.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  }
+}

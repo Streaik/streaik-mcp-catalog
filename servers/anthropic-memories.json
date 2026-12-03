@@ -1,0 +1,64 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Anthropic-Memories",
+    "title": "Anthropic Memories",
+    "description": "Memory for Anthropic Managed Agents.",
+    "version": "1.0.0",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "icons": [
+      {
+        "src": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.74.0/light/claude-color.png"
+      }
+    ],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/anthropic-memories",
+        "headers": [
+          {
+            "name": "x-api-key",
+            "description": "Your Anthropic API key",
+            "format": "string",
+            "isRequired": true,
+            "isSecret": true,
+            "placeholder": "Enter your Anthropic API key"
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/memory_stores/{memoryStoreId}/memories?limit={limit}&page={page}&path_prefix={pathPrefix}&depth={depth}&order={order}&order_by={orderBy}&view={view}",
+        "name": "list-anthropic-memories",
+        "title": "List Anthropic memories",
+        "description": "List memories in an Anthropic memory store. The secure scraper requires the current user to be an owner of the parent memory store.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.anthropic.com/v1/memory_stores/{memoryStoreId}/memories/{memoryId}?view={view}",
+        "name": "get-anthropic-memory",
+        "title": "Get Anthropic memory",
+        "description": "Retrieve a memory from an Anthropic memory store. The secure scraper requires the current user to be an owner of the parent memory store.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  }
+}
