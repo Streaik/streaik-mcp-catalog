@@ -1,0 +1,189 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-UserManagement",
+    "title": "Microsoft User Management",
+    "description": "Manage Microsoft 365 users: update accounts, set permissions and organize teams.",
+    "version": "1.0.0",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-user-management"
+      }
+    ],
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/directory/deletedItems/microsoft.graph.user",
+        "name": "deleted-users",
+        "title": "Deleted users",
+        "description": "Shows all deleted users currently in the Azure AD recycle bin.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users?$filter={userFilter}&$top=100&$select=id,displayName,userPrincipalName,mail,givenName,surname,jobTitle,department,officeLocation,accountEnabled,createdDateTime",
+        "name": "filtered-users",
+        "title": "Filtered users",
+        "description": "Flexible user listing: filter by any supported property. Example filters: startswith(displayName,'Arthur'), department eq 'HR', accountEnabled eq true, etc. Replace {userFilter} as needed.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}",
+        "name": "user-details",
+        "title": "User details",
+        "description": "Retrieve detailed info for a specific user by user ID or UPN.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/memberOf",
+        "name": "user-groups",
+        "title": "User's groups and roles",
+        "description": "Lists all groups and directory roles for a user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/manager",
+        "name": "user-manager",
+        "title": "User's manager",
+        "description": "Gets the manager of a specific user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/directReports",
+        "name": "user-direct-reports",
+        "title": "User's direct reports",
+        "description": "Lists all users who report directly to the specified user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "prompts": [
+      {
+        "prompt": "List all users in the tenant, showing their display name, email, job title, and department.",
+        "template": {
+          "name": "list-all-users",
+          "title": "List all users",
+          "description": "Lists all users in the organization and shows basic details.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Show all deleted users, including their display name, email, and deletion date.",
+        "template": {
+          "name": "list-deleted-users",
+          "title": "List deleted users",
+          "description": "Lists all deleted users currently in the Azure AD recycle bin.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Get all available details for user {userDisplayName}. Include display name, email, job title, department, office location, and account status.",
+        "template": {
+          "name": "get-user-details",
+          "title": "Get user details",
+          "description": "Fetches detailed user information by display name.",
+          "arguments": [
+            {
+              "name": "userDisplayName",
+              "description": "The user's display name (exact or partial match).",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "List all groups and directory roles for user {userDisplayName}. Show group/role name and type.",
+        "template": {
+          "name": "list-user-groups",
+          "title": "List user groups and roles",
+          "description": "Lists all groups and directory roles a user is member of, matched by display name.",
+          "arguments": [
+            {
+              "name": "userDisplayName",
+              "description": "The user's display name (exact or partial match).",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Who is the manager of user {userDisplayName}? Show their name, email, and job title.",
+        "template": {
+          "name": "get-user-manager",
+          "title": "Get user's manager",
+          "description": "Shows the manager of a user matched by display name.",
+          "arguments": [
+            {
+              "name": "userDisplayName",
+              "description": "The user's display name (exact or partial match).",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Show all users who report directly to user {userDisplayName}. Include their display name, email, and job title.",
+        "template": {
+          "name": "list-direct-reports",
+          "title": "List user's direct reports",
+          "description": "Lists all users who directly report to the specified user matched by display name.",
+          "arguments": [
+            {
+              "name": "userDisplayName",
+              "description": "The user's display name (exact or partial match).",
+              "required": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Directory.ReadWrite.All https://graph.microsoft.com/User.ReadWrite.All"
+  }
+}

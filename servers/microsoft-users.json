@@ -1,0 +1,420 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Users",
+    "title": "Microsoft Users",
+    "description": "Manage Microsoft 365 user details: profiles, photos, presence and mailbox settings.",
+    "version": "1.0.0",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-users"
+      }
+    ],
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/users?$top=100&$select=id,displayName,userPrincipalName,mail,preferredLanguage,employeeId,employeeHireDate,mobilePhone,otherMails,givenName,surname,userType,jobTitle,companyName,department,officeLocation,accountEnabled,createdDateTime",
+        "name": "all-users",
+        "title": "All users (top 100)",
+        "description": "List of users with rich profile fields.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/users?$filter=accountEnabled eq false&$top=100&$select=id,displayName,userPrincipalName,mail,jobTitle,department,accountEnabled,createdDateTime",
+        "name": "disabled-users",
+        "title": "Disabled users (top 100)",
+        "description": "Quick list of disabled accounts.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}?$select=id,displayName,userPrincipalName,mail,otherMails,preferredLanguage,employeeId,employeeHireDate,mobilePhone,givenName,surname,userType,aboutMe,jobTitle,department,officeLocation,companyName,accountEnabled,createdDateTime,signInActivity,onPremisesExtensionAttributes&$expand=manager($select=id,displayName,userPrincipalName)",
+        "name": "user-details",
+        "title": "User details",
+        "description": "Full profile + manager via $expand, including sign-in activity and on-prem extension attributes (beta).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users?$filter=department eq '{departmentName}'&$top={top}&$select=id,displayName,userPrincipalName,mail,jobTitle,department,companyName,officeLocation,accountEnabled,createdDateTime",
+        "name": "users-by-department",
+        "title": "Users by department",
+        "description": "Filter users by department.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users?$filter=startswith(displayName,'{nameStartsWith}')&$top={top}&$select=id,displayName,userPrincipalName,mail,jobTitle,department,officeLocation,accountEnabled",
+        "name": "users-by-displayname-prefix",
+        "title": "Users by display name prefix",
+        "description": "Prefix search on displayName using startswith().",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users?$filter=accountEnabled eq {isEnabled}&$top={top}&$select=id,displayName,userPrincipalName,mail,jobTitle,department,accountEnabled,createdDateTime",
+        "name": "users-by-enabled-state",
+        "title": "Enabled/disabled users",
+        "description": "List users by accountEnabled true/false.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users?$filter=createdDateTime ge {createdSinceIso}&$top={top}&$select=id,displayName,userPrincipalName,mail,createdDateTime,department,jobTitle,accountEnabled",
+        "name": "users-created-since",
+        "title": "Recently created users",
+        "description": "Users created after a given ISO 8601 timestamp (e.g., 2025-07-01T00:00:00Z).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/manager?$select=id,displayName,userPrincipalName,mail,jobTitle,department",
+        "name": "user-manager",
+        "title": "User’s manager",
+        "description": "Get a user’s manager object.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/directReports?$select=id,displayName,userPrincipalName,mail,jobTitle,department",
+        "name": "user-direct-reports",
+        "title": "User’s direct reports",
+        "description": "List direct reports for a user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/memberOf?$select=id,displayName,description,mail,mailEnabled,securityEnabled",
+        "name": "user-member-of",
+        "title": "User’s memberships (groups/dirs)",
+        "description": "Immediate directory memberships.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/transitiveMemberOf?$select=id,displayName,description,mail,mailEnabled,securityEnabled",
+        "name": "user-transitive-member-of",
+        "title": "User’s transitive memberships",
+        "description": "All nested memberships (useful for effective access checks).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/licenseDetails",
+        "name": "user-license-details",
+        "title": "User license details",
+        "description": "Assigned SKUs and service plans of a user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/appRoleAssignments?$select=id,principalDisplayName,resourceDisplayName,resourceId,appRoleId",
+        "name": "user-approle-assignments",
+        "title": "User app role assignments",
+        "description": "Enterprise app role assignments granted to a user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/registeredDevices?$select=id,displayName,deviceId,operatingSystem,operatingSystemVersion,trustType,approximateLastSignInDateTime",
+        "name": "user-registered-devices",
+        "title": "Registered devices",
+        "description": "Devices registered to a user (incl. last sign-in approx).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/ownedDevices?$select=id,displayName,deviceId,operatingSystem,operatingSystemVersion,trustType",
+        "name": "user-owned-devices",
+        "title": "Owned devices",
+        "description": "Devices owned by a user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/photo?$select=id,height,width",
+        "name": "user-photo-metadata",
+        "title": "User photo (metadata)",
+        "description": "Photo dimensions and id.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/photos/48x48/$value",
+        "name": "user-photo-48",
+        "title": "User photo 48x48 (binary)",
+        "description": "Small user photo content stream.",
+        "mimeType": "application/octet-stream",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/presence",
+        "name": "user-presence",
+        "title": "User presence",
+        "description": "Current presence (availability/activity).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/mailboxSettings",
+        "name": "user-mailbox-settings",
+        "title": "Mailbox settings",
+        "description": "Time zone, language, automatic replies, etc.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/drive?$select=id,driveType,owner,quota",
+        "name": "user-onedrive",
+        "title": "User OneDrive",
+        "description": "OneDrive info including quota and owner.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/joinedTeams?$select=id,displayName,description,createdDateTime",
+        "name": "user-joined-teams",
+        "title": "Joined Teams",
+        "description": "Microsoft Teams a user is a member of.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "prompts": [
+      {
+        "prompt": "Find a user by User Principal Name {userPrincipalName} and show their display name, department, and job title.",
+        "template": {
+          "name": "find-user-by-username",
+          "title": "Find user by User Principal Name",
+          "description": "Finds a user using their User Principal Name (UPN) and shows key details.",
+          "arguments": [
+            {
+              "name": "userPrincipalName",
+              "description": "The user's User Principal Name (UPN), usually in email-address format.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Show all users in the department {departmentName}, including their display name and email address.",
+        "template": {
+          "name": "list-users-by-department",
+          "title": "List users by department",
+          "description": "Lists all users in the specified department, showing display name and email address.",
+          "arguments": [
+            {
+              "name": "departmentName",
+              "description": "The department name to filter users by.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Find a user by their display name: {userDisplayName}, and show their full profile.",
+        "template": {
+          "name": "find-user-by-displayname",
+          "title": "Find user by displayname",
+          "description": "Finds a user by their full display name, returning full profile.",
+          "arguments": [
+            {
+              "name": "userDisplayName",
+              "description": "The user's full display name.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Show the manager of user {userPrincipalName}, including their display name, email, and job title.",
+        "template": {
+          "name": "get-user-manager",
+          "title": "Get user’s manager",
+          "description": "Retrieves the manager of a specific user, showing display name, email, and job title.",
+          "arguments": [
+            {
+              "name": "userPrincipalName",
+              "description": "The User Principal Name (UPN) of the user whose manager you want to retrieve.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "List all direct reports of user {userPrincipalName}, including their display name and job title.",
+        "template": {
+          "name": "list-direct-reports",
+          "title": "List direct reports",
+          "description": "Lists all users who directly report to a given manager.",
+          "arguments": [
+            {
+              "name": "userPrincipalName",
+              "description": "The User Principal Name (UPN) of the manager.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Show all groups that user {userPrincipalName} is a member of.",
+        "template": {
+          "name": "list-user-groups",
+          "title": "List user groups",
+          "description": "Lists all groups the specified user is a member of.",
+          "arguments": [
+            {
+              "name": "userPrincipalName",
+              "description": "The User Principal Name (UPN) of the user.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Find all users created since {createdSince}, showing display name, email, and created date.",
+        "template": {
+          "name": "list-recent-users",
+          "title": "List recently created users",
+          "description": "Lists all users created since the given date.",
+          "arguments": [
+            {
+              "name": "createdSince",
+              "description": "The date in ISO 8601 format (e.g. 2025-07-01T00:00:00Z).",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Show the assigned licenses of user {userPrincipalName}.",
+        "template": {
+          "name": "get-user-licenses",
+          "title": "Get user licenses",
+          "description": "Retrieves the assigned licenses and service plans for a specific user.",
+          "arguments": [
+            {
+              "name": "userPrincipalName",
+              "description": "The User Principal Name (UPN) of the user.",
+              "required": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Directory.ReadWrite.All https://graph.microsoft.com/ProfilePhoto.ReadWrite.All https://graph.microsoft.com/MailboxSettings.ReadWrite https://graph.microsoft.com/Presence.Read.All"
+  }
+}

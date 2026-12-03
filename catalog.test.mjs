@@ -18,6 +18,8 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-OutlookMail', ['/microsoft-outlook-mail']],
   ['invalid.default-mcp-host/Microsoft-OneNote', ['/microsoft-onenote']],
   ['invalid.default-mcp-host/Microsoft-OneDrive', ['/microsoft-onedrive']],
+  ['invalid.default-mcp-host/Microsoft-Users', ['/microsoft-users']],
+  ['invalid.default-mcp-host/Microsoft-UserManagement', ['/microsoft-user-management']],
   ['invalid.default-mcp-host/SharePoint', ['/sharepoint']],
 ]);
 
@@ -127,7 +129,9 @@ test('ported capabilities match the AI Happey contracts, except omitted widgets'
     assert.deepEqual(capabilities.resources, (await optional('Resources.json', 'resources')).filter(resource => !resource.uri.startsWith('ui://')));
     assert.deepEqual(capabilities.resourceTemplates, await optional('ResourceTemplates.json', 'resourceTemplates'));
     assert.deepEqual(capabilities.prompts, await optional('Prompts.json', 'prompts'));
-    if (['Microsoft-OneDrive', 'SharePoint'].includes(name)) assert.deepEqual(obo, await load('Server.json', 'obo'));
+    if (['Microsoft-OneDrive', 'Microsoft-Users', 'Microsoft-UserManagement', 'SharePoint'].includes(name)) {
+      assert.deepEqual(obo, await load('Server.json', 'obo'));
+    }
     if (instructions !== undefined)
       assert.equal(instructions, await load('Server.json', 'instructions'));
   }
