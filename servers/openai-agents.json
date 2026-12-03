@@ -1,0 +1,90 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/OpenAI-Agents",
+    "title": "OpenAI Agents",
+    "version": "1.0.0",
+    "websiteUrl": "https://platform.openai.com/docs/guides/agents-api/configuration",
+    "description": "Create, read, and configure reusable OpenAI agents.",
+    "icons": [
+      {
+        "src": "https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/dark/openai.png",
+        "theme": "dark"
+      },
+      {
+        "src": "https://registry.npmmirror.com/@lobehub/icons-static-png/latest/files/light/openai.png",
+        "theme": "light"
+      }
+    ],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/openai-agents",
+        "headers": [
+          {
+            "name": "Authorization",
+            "description": "OpenAI bearer authentication.",
+            "isRequired": true,
+            "value": "Bearer {openai_api_key}",
+            "variables": {
+              "openai_api_key": {
+                "description": "Your OpenAI API key",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true,
+                "placeholder": "Enter your OpenAI API key"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    }
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://api.openai.com/v1/agents",
+        "name": "openai-agents-list",
+        "title": "List OpenAI agents",
+        "description": "List reusable agents in the configured OpenAI project.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://api.openai.com/v1/agents?after={after}&limit={limit}&order={order}",
+        "name": "openai-agents-list-paged",
+        "title": "List OpenAI agents with pagination",
+        "description": "List reusable OpenAI agents using an after cursor, page limit, and asc or desc order.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.openai.com/v1/agents/{agent_id}",
+        "name": "openai-agent-detail",
+        "title": "Get OpenAI agent",
+        "description": "Retrieve a reusable OpenAI agent by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  }
+}

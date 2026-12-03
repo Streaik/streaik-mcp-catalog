@@ -1,0 +1,79 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Google-Agents",
+    "title": "Google Agents",
+    "version": "1.0.0",
+    "websiteUrl": "https://ai.google.dev/api/agents",
+    "description": "Create, read, and delete managed Google Gemini agents.",
+    "icons": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Google-gemini-icon.svg/250px-Google-gemini-icon.svg.png"
+      }
+    ],
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/google-agents",
+        "headers": [
+          {
+            "name": "x-goog-api-key",
+            "description": "Your Gemini API key",
+            "format": "string",
+            "isRequired": true,
+            "isSecret": true,
+            "placeholder": "Enter your Gemini API key"
+          }
+        ]
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    }
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://generativelanguage.googleapis.com/v1beta/agents",
+        "name": "google-agents-list",
+        "title": "List Google agents",
+        "description": "List Gemini Agents for the configured Google API key.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://generativelanguage.googleapis.com/v1beta/agents?page_size={page_size}&page_token={page_token}&parent={parent}",
+        "name": "google-agents-list-paged",
+        "title": "List Google agents with pagination",
+        "description": "List Gemini Agents with page size, page token, and optional parent.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://generativelanguage.googleapis.com/v1beta/agents/{agent_id}",
+        "name": "google-agent-detail",
+        "title": "Get Google agent",
+        "description": "Retrieve a Gemini Agent by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "instructions": "To create a minimal web-search managed agent, use google_agents_create with a unique id, googleWebSearch=true, and optional systemInstruction. baseAgent defaults to antigravity-preview-09-2026; omit model to use Google's default managed-agent model. gemini-2.5-flash is not supported for managed agents. File-based creation accepts complete JSON payloads at public HTTPS URLs; protected SharePoint and OneDrive files require delegated authentication. Google-AgentEditor requires Microsoft delegated authentication and assembles complex source, network, environment-variable, function, and MCP-server lists. Local validation does not guarantee Google API acceptance. The beta Google API documented here has no update endpoint."
+}

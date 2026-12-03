@@ -9,6 +9,10 @@ const entries = await Promise.all((await readdir(folder)).map(async file => ({
 const expected = new Map([
   ['invalid.default-mcp-host/OpenAI-Images', ['/openai-images', 'Authorization']],
   ['invalid.default-mcp-host/Google-Images', ['/google-images', 'x-goog-api-key']],
+  ['invalid.default-mcp-host/Google-Agents', ['/google-agents', 'x-goog-api-key']],
+  ['invalid.default-mcp-host/OpenAI-Agents', ['/openai-agents', 'Authorization']],
+  ['invalid.default-mcp-host/Google-AgentEditor', ['/google-agent-editor']],
+  ['invalid.default-mcp-host/Azure-Vault', ['/azure-vault']],
   ['invalid.default-mcp-host/Anthropic-Skills', ['/anthropic-skills', 'x-api-key']],
   ['invalid.default-mcp-host/Anthropic-Agents', ['/anthropic-agents', 'x-api-key']],
   ['invalid.default-mcp-host/Anthropic-Environments', ['/anthropic-environments', 'x-api-key']],
@@ -73,12 +77,15 @@ test('catalog carries one complete registry document per built-in route', () => 
     const drive = path === '/microsoft-onedrive' || path === '/sharepoint';
     const skillsEditor = path === '/onedrive-skills-editor';
     const memory = path === '/onedrive-memory';
-    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory;
+    const agentEditor = path === '/google-agent-editor';
+    const vault = path === '/azure-vault';
+    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory || agentEditor;
     const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
-    const hasInstructions = drive || skillsEditor || memory ||
+    const hasInstructions = drive || skillsEditor || memory || agentEditor || path === '/google-agents' ||
       ['/microsoft-workbooks', '/modelcontext-utils', '/tweede-kamer', '/stedin-eklok'].includes(path) || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
-    assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph || classic ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
+    assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph || classic || vault ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
+    if (vault) assert.deepEqual(obo, { '.vault.azure.net': 'https://vault.azure.net/.default' });
     if (graph) {
       assert.deepEqual(Object.keys(obo), ['graph.microsoft.com']);
       for (const scope of obo['graph.microsoft.com'].split(' ')) assert.match(scope, /^https:\/\/graph\.microsoft\.com\/[A-Z][\w.]+$/);
