@@ -1,0 +1,95 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Applications",
+    "title": "Microsoft Applications",
+    "description": "Browse Entra app registrations: view permissions, roles and identity settings for apps.",
+    "version": "1.0.0",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-applications"
+      }
+    ],
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/applications",
+        "name": "all-applications",
+        "title": "List applications",
+        "description": "Lists all applications (app registrations) in the directory the signed-in user can access.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/applications/{applicationId}",
+        "name": "get-application",
+        "title": "Get application details",
+        "description": "Gets the details of a specific application by application ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/applications/{applicationId}/owners",
+        "name": "application-owners",
+        "title": "List application owners",
+        "description": "Lists the owners of a specific application.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/applications/{applicationId}/appRoles",
+        "name": "application-approles",
+        "title": "List application appRoles",
+        "description": "Lists the app roles defined on a specific application.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/applications/{applicationId}/federatedIdentityCredentials",
+        "name": "application-federated-credentials",
+        "title": "List Federated Identity Credentials",
+        "description": "Lists federated identity credentials configured on a specific application.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Application.Read.All"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Licensing",
+    "title": "Microsoft Licensing",
+    "description": "View and manage Microsoft 365 licenses for users and groups.",
+    "version": "1.0.0",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-licensing"
+      }
+    ],
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/subscribedSkus",
+        "name": "all-subscribed-skus",
+        "title": "All subscribed SKUs",
+        "description": "List all Microsoft 365/Azure AD subscribed SKUs (licenses) available to your tenant.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/users?$select=id,displayName,userPrincipalName,assignedLicenses",
+        "name": "all-users-with-assigned-licenses",
+        "title": "All users with assigned licenses",
+        "description": "List all users, including their assigned licenses, display name, and principal name.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/users?$filter=assignedLicenses/any()&$select=id,displayName,userPrincipalName,assignedLicenses",
+        "name": "users-with-any-assigned-license",
+        "title": "Users with any assigned license",
+        "description": "Get users who have at least one license assigned, including their license and profile details.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/users?$filter=assignedLicenses/any() eq false&$select=id,displayName,userPrincipalName",
+        "name": "unlicensed-users",
+        "title": "Unlicensed users",
+        "description": "List all users who currently have no licenses assigned.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/groups?$filter=groupTypes/any(c:c eq 'Unified')&$select=id,displayName,assignedLicenses",
+        "name": "microsoft-365-groups-with-licenses",
+        "title": "Microsoft 365 groups with licenses",
+        "description": "List all Microsoft 365 (Unified) Groups that have licenses assigned.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users/{userPrincipalName}/licenseDetails",
+        "name": "user-license-details",
+        "title": "User license details",
+        "description": "Get assigned license details for a specific user.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}/licenseDetails",
+        "name": "group-license-details",
+        "title": "Group license details",
+        "description": "Get assigned license details for a specific Microsoft 365 Group.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": [
+      {
+        "prompt": "List all Microsoft 365 licenses (SKUs) available in our tenant, including their names and usage statistics.",
+        "template": {
+          "name": "list-all-licenses",
+          "title": "List all licenses",
+          "description": "Lists all available Microsoft 365 or Azure AD licenses (subscribed SKUs), showing SKU names and key usage statistics.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Show all users with at least one assigned license, including their display name, username, and assigned license SKUs.",
+        "template": {
+          "name": "users-with-licenses",
+          "title": "Users with licenses",
+          "description": "Shows all users who have at least one Microsoft 365/Azure AD license assigned, including their display name and the SKUs.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "For the user with User Principal Name {userPrincipalName}, show all assigned licenses and which service plans are active.",
+        "template": {
+          "name": "user-license-details",
+          "title": "User license details",
+          "description": "Displays the full license and service plan details for a specific user.",
+          "arguments": [
+            {
+              "name": "userPrincipalName",
+              "description": "The User Principal Name (UPN) of the user.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "List all users who currently have no Microsoft 365 or Azure AD licenses assigned.",
+        "template": {
+          "name": "list-unlicensed-users",
+          "title": "List unlicensed users",
+          "description": "Lists all users without any Microsoft 365 or Azure AD licenses assigned.",
+          "arguments": []
+        }
+      }
+    ]
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/LicenseAssignment.ReadWrite.All https://graph.microsoft.com/User.Read.All https://graph.microsoft.com/Group.Read.All"
+  }
+}

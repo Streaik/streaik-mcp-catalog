@@ -25,6 +25,9 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-Reports', ['/microsoft-reports']],
   ['invalid.default-mcp-host/Microsoft-DeviceManagement', ['/microsoft-device-management']],
   ['invalid.default-mcp-host/Microsoft-Security', ['/microsoft-security']],
+  ['invalid.default-mcp-host/Microsoft-Applications', ['/microsoft-applications']],
+  ['invalid.default-mcp-host/Microsoft-Licensing', ['/microsoft-licensing']],
+  ['invalid.default-mcp-host/Microsoft-MyAuthenticationMethods', ['/microsoft-my-authentication-methods']],
   ['invalid.default-mcp-host/Microsoft-OneNote', ['/microsoft-onenote']],
   ['invalid.default-mcp-host/Microsoft-OneDrive', ['/microsoft-onedrive']],
   ['invalid.default-mcp-host/Microsoft-OneDriveSharing', ['/microsoft-onedrive-sharing']],
@@ -40,6 +43,7 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-SharePointPages', ['/microsoft-sharepoint-pages']],
   ['invalid.default-mcp-host/Microsoft-Contacts', ['/microsoft-contacts']],
   ['invalid.default-mcp-host/OneDrive-SkillsEditor', ['/onedrive-skills-editor']],
+  ['invalid.default-mcp-host/OneDrive-Memory', ['/onedrive-memory']],
   ['invalid.default-mcp-host/SharePoint', ['/sharepoint']],
 ]);
 
@@ -51,8 +55,9 @@ test('catalog carries one complete registry document per built-in route', () => 
     const [path] = expected.get(server.name);
     const drive = path === '/microsoft-onedrive' || path === '/sharepoint';
     const skillsEditor = path === '/onedrive-skills-editor';
-    const graph = path.startsWith('/microsoft-') || drive || skillsEditor;
-    const hasInstructions = drive || skillsEditor || path === '/microsoft-workbooks' || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
+    const memory = path === '/onedrive-memory';
+    const graph = path.startsWith('/microsoft-') || drive || skillsEditor || memory;
+    const hasInstructions = drive || skillsEditor || memory || path === '/microsoft-workbooks' || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
     assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
     if (graph) {
