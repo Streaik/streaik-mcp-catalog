@@ -1,0 +1,57 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-OutlookCategories",
+    "title": "Microsoft Outlook Categories",
+    "version": "1.0.0",
+    "description": "Read and manage the signed-in user's Outlook master categories.",
+    "icons": [
+      {
+        "src": "https://www.ek.co/wp-content/uploads/2025/04/outlooklogo.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-outlook-categories"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/me/outlook/masterCategories?$select=id,displayName,color",
+        "name": "outlook-master-categories",
+        "title": "Outlook master categories",
+        "description": "List the signed-in user's Outlook master categories.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/v1.0/me/outlook/masterCategories/{categoryId}?$select=id,displayName,color",
+        "name": "outlook-master-category",
+        "title": "Outlook master category",
+        "description": "Get one Outlook master category by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/MailboxSettings.ReadWrite"
+  }
+}

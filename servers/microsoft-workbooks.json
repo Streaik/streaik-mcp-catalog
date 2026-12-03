@@ -1,0 +1,265 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Workbooks",
+    "title": "Microsoft Workbooks",
+    "version": "1.0.0",
+    "description": "Read and edit Excel workbooks, worksheets, tables, and charts in OneDrive or SharePoint.",
+    "icons": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Microsoft_Office_Excel_%282025%E2%80%93present%29.svg/1280px-Microsoft_Office_Excel_%282025%E2%80%93present%29.svg.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-workbooks"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets",
+        "name": "Get Excel worksheet list",
+        "description": "Retrieves all worksheets (tabs) from the specified Excel file (OneDrive/SharePoint itemId required).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/usedRange",
+        "name": "Get Excel used range",
+        "description": "Retrieves the range of all used cells from the specified worksheet.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/tables",
+        "name": "Get Excel tables",
+        "description": "Returns a list of all tables (table objects) in the specified Excel file.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/tables/{tableId}/rows",
+        "name": "Get Excel table rows",
+        "description": "Retrieves all rows from a specific table in the specified Excel file.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}",
+        "name": "Get Excel worksheet",
+        "description": "Retrieves one worksheet by ID or name before it is renamed or deleted.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/tables/{tableId}",
+        "name": "Get Excel table",
+        "description": "Retrieves one table by ID or name before it is renamed, updated, or deleted.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/tables/{tableId}/rows/itemAt(index={rowIndex})",
+        "name": "Get Excel table row",
+        "description": "Retrieves one table row by its zero-based index before it is updated or deleted.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/range(address='{range}')",
+        "name": "Get Excel cell range",
+        "description": "Retrieves a specific cell range (e.g., B2:F20) from a worksheet in the specified Excel file.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/names",
+        "name": "Get Excel named ranges",
+        "description": "Retrieves all named ranges in the specified Excel file.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/names/{name}",
+        "name": "Get Excel named item",
+        "description": "Retrieves one workbook-scoped named item by name before it is used or changed.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/tables/{tableId}/columns",
+        "name": "Get Excel table columns",
+        "description": "Retrieves all columns from a specific table in the specified Excel file.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook",
+        "name": "Get Excel workbook metadata",
+        "description": "Retrieves basic metadata for the specified Excel workbook, including worksheet and table info.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/charts",
+        "name": "Get Excel worksheet charts",
+        "description": "Retrieves all charts from a specific worksheet in the specified Excel file.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/tables",
+        "name": "Get worksheet tables",
+        "description": "Retrieves all tables in a specific worksheet of the specified Excel file.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/comments",
+        "name": "Get Excel worksheet comments",
+        "description": "Retrieves all cell comments (notes) from the specified worksheet in an Excel file (OneDrive/SharePoint).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/comments/{commentId}/replies",
+        "name": "Get Excel comment replies",
+        "description": "Retrieves all replies to a specific cell comment in the given worksheet of an Excel file (OneDrive/SharePoint).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/tables/{tableId}/columns/{columnId}",
+        "name": "Get Excel table column",
+        "description": "Retrieves one table column by ID or name before it is updated or deleted.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/charts/{chartId}",
+        "name": "Get Excel chart",
+        "description": "Retrieves one chart by ID or name before it is updated or deleted.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/names",
+        "name": "Get worksheet-scoped named items",
+        "description": "Retrieves named items scoped to one Excel worksheet.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/tables/{tableId}/sort",
+        "name": "Get Excel table sort state",
+        "description": "Retrieves the current sort state of one Excel table.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/me/drive/items/{itemId}/workbook/worksheets/{worksheetId}/range(address='{range}')/format",
+        "name": "Get Excel range format",
+        "description": "Retrieves formatting details for an Excel worksheet range.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Files.ReadWrite"
+  },
+  "instructions": "Always use the ReadResource tool with Graph API urls to search and find information. Only use other tools when items need to be created, updated or deleted."
+}

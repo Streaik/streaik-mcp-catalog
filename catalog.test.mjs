@@ -15,6 +15,7 @@ const expected = new Map([
   ['invalid.default-mcp-host/Rijksoverheid-Omgevingsinformatie', ['/rijksoverheid-omgevingsinformatie', 'X-Api-Key']],
   ['invalid.default-mcp-host/Rijksoverheid-RuimtelijkePlannen', ['/rijksoverheid-ruimtelijke-plannen', 'X-Api-Key']],
   ['invalid.default-mcp-host/Microsoft-OutlookCalendar', ['/microsoft-outlook-calendar']],
+  ['invalid.default-mcp-host/Microsoft-OutlookCategories', ['/microsoft-outlook-categories']],
   ['invalid.default-mcp-host/Microsoft-OutlookMail', ['/microsoft-outlook-mail']],
   ['invalid.default-mcp-host/Microsoft-OutlookDelegatedMail', ['/microsoft-outlook-delegated-mail']],
   ['invalid.default-mcp-host/Microsoft-Security', ['/microsoft-security']],
@@ -26,6 +27,8 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-Lists', ['/microsoft-lists']],
   ['invalid.default-mcp-host/Microsoft-ListItems', ['/microsoft-list-items']],
   ['invalid.default-mcp-host/Microsoft-Groups', ['/microsoft-groups']],
+  ['invalid.default-mcp-host/Microsoft-Planner', ['/microsoft-planner']],
+  ['invalid.default-mcp-host/Microsoft-Workbooks', ['/microsoft-workbooks']],
   ['invalid.default-mcp-host/OneDrive-SkillsEditor', ['/onedrive-skills-editor']],
   ['invalid.default-mcp-host/SharePoint', ['/sharepoint']],
 ]);
@@ -39,7 +42,7 @@ test('catalog carries one complete registry document per built-in route', () => 
     const drive = path === '/microsoft-onedrive' || path === '/sharepoint';
     const skillsEditor = path === '/onedrive-skills-editor';
     const graph = path.startsWith('/microsoft-') || drive || skillsEditor;
-    const hasInstructions = drive || skillsEditor || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
+    const hasInstructions = drive || skillsEditor || path === '/microsoft-workbooks' || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
     assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
     if (graph) {
