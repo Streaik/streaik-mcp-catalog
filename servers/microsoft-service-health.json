@@ -1,0 +1,96 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-ServiceHealth",
+    "title": "Microsoft Service Health",
+    "version": "1.0.0",
+    "description": "Shows Microsoft 365 service status, issues and announcements with real-time health details.",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-service-health"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/admin/serviceAnnouncement/healthOverviews",
+        "name": "service-health-overviews",
+        "title": "Service health overviews",
+        "description": "Lists health overview status for all Microsoft 365 services (current status summary).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/admin/serviceAnnouncement/issues",
+        "name": "service-health-issues",
+        "title": "Service health issues",
+        "description": "Lists all current and past service health issues across Microsoft 365 services.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/admin/serviceAnnouncement/issues/{issueId}",
+        "name": "get-service-health-issue",
+        "title": "Get service health issue",
+        "description": "Gets the details of a specific service health issue by issue ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/admin/serviceAnnouncement/messages/{messageId}",
+        "name": "get-service-health-message",
+        "title": "Get service health message",
+        "description": "Gets the details of a specific service health message by message ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/admin/serviceAnnouncement/healthOverviews/{serviceId}",
+        "name": "get-service-health-overview",
+        "title": "Get service health overview",
+        "description": "Gets the health overview for a specific Microsoft 365 service by service ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/ServiceHealth.Read.All https://graph.microsoft.com/ServiceMessage.Read.All"
+  }
+}

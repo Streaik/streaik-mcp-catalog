@@ -41,6 +41,10 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-Workbooks', ['/microsoft-workbooks']],
   ['invalid.default-mcp-host/Microsoft-Sites', ['/microsoft-sites']],
   ['invalid.default-mcp-host/Microsoft-SharePointPages', ['/microsoft-sharepoint-pages']],
+  ['invalid.default-mcp-host/SharePoint-Pages', ['/sharepoint-pages']],
+  ['invalid.default-mcp-host/SharePoint-REST', ['/sharepoint-rest']],
+  ['invalid.default-mcp-host/Microsoft-ServiceHealth', ['/microsoft-service-health']],
+  ['invalid.default-mcp-host/Microsoft-RoleManagement', ['/microsoft-role-management']],
   ['invalid.default-mcp-host/Microsoft-Contacts', ['/microsoft-contacts']],
   ['invalid.default-mcp-host/OneDrive-SkillsEditor', ['/onedrive-skills-editor']],
   ['invalid.default-mcp-host/OneDrive-Memory', ['/onedrive-memory']],
@@ -57,12 +61,17 @@ test('catalog carries one complete registry document per built-in route', () => 
     const skillsEditor = path === '/onedrive-skills-editor';
     const memory = path === '/onedrive-memory';
     const graph = path.startsWith('/microsoft-') || drive || skillsEditor || memory;
+    const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
     const hasInstructions = drive || skillsEditor || memory || path === '/microsoft-workbooks' || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
-    assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
+    assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph || classic ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
     if (graph) {
       assert.deepEqual(Object.keys(obo), ['graph.microsoft.com']);
       for (const scope of obo['graph.microsoft.com'].split(' ')) assert.match(scope, /^https:\/\/graph\.microsoft\.com\/[A-Z][\w.]+$/);
+    }
+    if (classic) {
+      assert.deepEqual(obo, { '.sharepoint.com': 'https://{tenantName}.sharepoint.com/.default' });
+      for (const template of capabilities.resourceTemplates) assert.ok(template.uriTemplate.startsWith('https://{tenantName}.sharepoint.com/'));
     }
     assert.deepEqual(Object.keys(capabilities), ['resources', 'resourceTemplates', 'prompts']);
     for (const value of Object.values(capabilities)) assert.ok(Array.isArray(value));

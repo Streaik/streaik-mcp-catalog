@@ -1,0 +1,107 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-RoleManagement",
+    "title": "Microsoft Role Management",
+    "websiteUrl": "https://entra.microsoft.com",
+    "version": "1.0.0",
+    "description": "Read Microsoft Entra directory roles, active assignments, and privileged role assignment schedules.",
+    "icons": [
+      {
+        "src": "https://companieslogo.com/img/orig/MSFT-a203b22d.png?t=1722952497"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-role-management"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/roleManagement/directory/roleDefinitions?$top=100&$select=id,displayName,description,isBuiltIn,isEnabled,templateId",
+        "name": "directory-role-definitions",
+        "title": "Directory role definitions (top 100)",
+        "description": "Lists Microsoft Entra built-in and custom directory role definitions.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/roleManagement/directory/roleAssignments?$top=100&$select=id,principalId,roleDefinitionId,directoryScopeId,appScopeId,createdDateTime",
+        "name": "directory-role-assignments",
+        "title": "Directory role assignments (top 100)",
+        "description": "Lists active Microsoft Entra directory role assignments.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/roleManagement/directory/roleDefinitions/{roleDefinitionId}",
+        "name": "directory-role-definition",
+        "title": "Get directory role definition",
+        "description": "Gets a Microsoft Entra directory role definition by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/roleManagement/directory/roleAssignments/{roleAssignmentId}",
+        "name": "directory-role-assignment",
+        "title": "Get directory role assignment",
+        "description": "Gets an active Microsoft Entra directory role assignment by ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/roleManagement/directory/roleAssignmentScheduleInstances?$filter=principalId eq '{principalId}'&$top=100",
+        "name": "role-assignment-schedule-instances-for-principal",
+        "title": "Get active role assignment schedules for principal",
+        "description": "Lists active Privileged Identity Management directory role assignment schedule instances for a principal directory object ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/roleManagement/directory/roleEligibilityScheduleInstances?$filter=principalId eq '{principalId}'&$top=100",
+        "name": "role-eligibility-schedule-instances-for-principal",
+        "title": "Get eligible role schedules for principal",
+        "description": "Lists eligible Privileged Identity Management directory role schedule instances for a principal directory object ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/RoleManagement.Read.Directory https://graph.microsoft.com/RoleAssignmentSchedule.Read.Directory https://graph.microsoft.com/RoleEligibilitySchedule.Read.Directory"
+  }
+}
