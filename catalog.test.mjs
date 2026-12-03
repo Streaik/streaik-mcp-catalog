@@ -20,6 +20,8 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-OneDrive', ['/microsoft-onedrive']],
   ['invalid.default-mcp-host/Microsoft-Users', ['/microsoft-users']],
   ['invalid.default-mcp-host/Microsoft-UserManagement', ['/microsoft-user-management']],
+  ['invalid.default-mcp-host/Microsoft-Teams', ['/microsoft-teams']],
+  ['invalid.default-mcp-host/OneDrive-SkillsEditor', ['/onedrive-skills-editor']],
   ['invalid.default-mcp-host/SharePoint', ['/sharepoint']],
 ]);
 
@@ -30,8 +32,9 @@ test('catalog carries one complete registry document per built-in route', () => 
     const { file, server, capabilities, obo } = entry;
     const [path] = expected.get(server.name);
     const drive = path === '/microsoft-onedrive' || path === '/sharepoint';
-    const graph = path.startsWith('/microsoft-') || drive;
-    const hasInstructions = drive || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
+    const skillsEditor = path === '/onedrive-skills-editor';
+    const graph = path.startsWith('/microsoft-') || drive || skillsEditor;
+    const hasInstructions = drive || skillsEditor || path === '/modelcontext-utils' || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
     assert.deepEqual(Object.keys(entry), ['file', 'server', 'capabilities', ...(graph ? ['obo'] : []), ...(hasInstructions ? ['instructions'] : [])]);
     if (graph) {
@@ -129,8 +132,13 @@ test('ported capabilities match the AI Happey contracts, except omitted widgets'
     assert.deepEqual(capabilities.resources, (await optional('Resources.json', 'resources')).filter(resource => !resource.uri.startsWith('ui://')));
     assert.deepEqual(capabilities.resourceTemplates, await optional('ResourceTemplates.json', 'resourceTemplates'));
     assert.deepEqual(capabilities.prompts, await optional('Prompts.json', 'prompts'));
-    if (['Microsoft-OneDrive', 'Microsoft-Users', 'Microsoft-UserManagement', 'SharePoint'].includes(name)) {
+    if (['Microsoft-OneDrive', 'Microsoft-Users', 'Microsoft-UserManagement', 'SharePoint', 'OneDrive-SkillsEditor'].includes(name)) {
       assert.deepEqual(obo, await load('Server.json', 'obo'));
+    }
+    if (name === 'Microsoft-Teams') {
+      const legacy = (await load('Server.json', 'obo'))['graph.microsoft.com'].split(' ');
+      const port = obo['graph.microsoft.com'].split(' ');
+      for (const scope of legacy) assert.ok(port.includes(scope), `Missing delegated scope ${scope}`);
     }
     if (instructions !== undefined)
       assert.equal(instructions, await load('Server.json', 'instructions'));

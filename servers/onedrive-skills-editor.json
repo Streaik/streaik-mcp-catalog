@@ -1,0 +1,33 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/OneDrive-SkillsEditor",
+    "title": "OneDrive Agent Skills Editor",
+    "version": "1.0.0",
+    "description": "Create and edit Agent Skills from your personal OneDrive /skills folder.",
+    "icons": [
+      {
+        "src": "https://www.aaudxp-cms.aau.dk/media/3sglfyu0/onedrive.png?width=960"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/onedrive-skills-editor"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.ReadWrite.All"
+  },
+  "instructions": "Author and maintain Agent Skills stored under /skills in the user's default OneDrive. Use the editor tools to create spec-compliant SKILL.md files, update manifest metadata and instructions, manage files within a skill folder, inspect validation diagnostics, and safely delete skill content."
+}

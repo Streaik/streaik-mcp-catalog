@@ -1,0 +1,340 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Teams",
+    "title": "Microsoft Teams",
+    "websiteUrl": "https://teams.microsoft.com",
+    "version": "1.0.0",
+    "description": "Automate Teams collaboration: create chats, post messages, manage channels and presence securely.",
+    "icons": [
+      {
+        "src": "https://www.computerhope.com/jargon/m/microsoft-teams.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-teams"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://graph.microsoft.com/beta/me/joinedTeams?$select=displayName,id",
+        "name": "joined-teams",
+        "title": "Joined Teams",
+        "description": "Get a list of all joined Teams",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/me/chats?$select=id,topic,createdDateTime,lastUpdatedDateTime",
+        "name": "my-chats",
+        "title": "My Chats",
+        "description": "Retrieves a list of the user's 1:1 and group chat threads, including basic metadata like topic and timestamps.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/me/presence",
+        "name": "my-presence",
+        "title": "My presence",
+        "description": "The current presence status of the signed-in user (e.g., Available, Busy, Away).",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/teamwork/devices?$select=id,deviceType,activityState,hardwareDetail",
+        "name": "my-teamwork-devices",
+        "title": "My teamwork devices",
+        "description": "Lists devices used with Teams, such as headsets or peripherals, including device type and current activity state.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/me/teamwork/installedApps?$select=id&$expand=teamsApp($select=id,externalId,displayName,distributionMethod)",
+        "name": "my-teams-apps",
+        "title": "My Teams apps",
+        "description": "Retrieves the list of Teams apps installed for the signed-in user, including app ID and display name.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://graph.microsoft.com/beta/me/teamwork/associatedTeams?$select=id,displayName,tenantId",
+        "name": "my-associated-teams",
+        "title": "My associated teams",
+        "description": "Lists Teams the user is indirectly associated with (e.g., via tags), including name and classification.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/teams/{teamId}/channels?$select=id,displayName,description",
+        "name": "team-channels",
+        "title": "Get team channels",
+        "description": "Lists all standard and shared channels within a specific Team, including their names and descriptions.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/teams/{teamId}/channels/{channelId}/messages?$top=20",
+        "name": "channel-messages",
+        "title": "Get channel messages",
+        "description": "Retrieves the most recent 20 messages from a specified channel in a Team.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/teams/{teamId}/members",
+        "name": "team-members",
+        "title": "Get team members",
+        "description": "Lists all members of a specified Team with their names, user IDs, email addresses, and roles.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/teams/{teamId}/channels/{channelId}/messages/{messageId}/replies",
+        "name": "message-replies",
+        "title": "Get message replies",
+        "description": "Retrieves replies to a specific message in a channel.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/teams/{teamId}/channels/{channelId}/tabs?$select=displayName,webUrl",
+        "name": "channel-tabs",
+        "title": "Get channel tabs",
+        "description": "Retrieves the list of tabs (like Planner, OneNote, etc.) configured in a specific Teams channel.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups?$search=\"displayName:{searchQuery}\"",
+        "name": "search-groups",
+        "title": "Search groups",
+        "description": "Search a list of Microsoft 365 groups on display name by search query.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/users?$search=\"displayName:{searchQuery}\"",
+        "name": "search-users",
+        "title": "Search users",
+        "description": "Search a list of Microsoft 365 users by search query",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}/calendar/calendarView?startDateTime={startDateTime}&endDateTime={endDateTime}",
+        "name": "calendar-view-period",
+        "title": "Get calendar view (period)",
+        "description": "Retrieves all calendar events for a group (team) within a specific date range. Returns all events between startDateTime and endDateTime.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}/calendar/events?$filter=start/dateTime ge '{fromDateTime}'",
+        "name": "calendar-events-filter-by-start-date",
+        "title": "Get calendar events by start date",
+        "description": "Retrieves all calendar events for a group (team) that start on or after the specified date/time. Use ISO 8601 format for the date/time.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}/conversations?$select=id,topic,hasAttachments,uniqueSenders,lastDeliveredDateTime",
+        "name": "group-conversations",
+        "title": "Get group conversations",
+        "description": "Retrieves all email conversations (threads) from a Microsoft 365 Group mailbox, including topic and last delivery time.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/groups/{groupId}/threads/{threadId}",
+        "name": "group-threads",
+        "title": "Get threads in group",
+        "description": "Retrieves all threads (posts) within a specific group in a Microsoft 365 Group mailbox.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": [
+      {
+        "prompt": "Set the presence availability to '{availability}' for {durationHours} hours. If number of hours is not mentioned, just set it for 1 hour.",
+        "template": {
+          "name": "set-presence-availability",
+          "title": "Set presence availability",
+          "description": "Sets the availability (e.g., Available, Busy, DoNotDisturb, Away) for a given number of hours.",
+          "arguments": [
+            {
+              "name": "availability",
+              "description": "The desired availability state (e.g., Available, Busy, DoNotDisturb or Away).",
+              "required": true
+            },
+            {
+              "name": "durationHours",
+              "description": "The duration in hours for which to set the availability."
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "List all channels for the team {teamName}. Show each channel's description and whether it is private or standard.",
+        "template": {
+          "name": "list-team-channels",
+          "title": "List team channels",
+          "description": "Lists all channels in a specified Microsoft Teams team, showing descriptions and privacy types.",
+          "arguments": [
+            {
+              "name": "teamName",
+              "description": "The display name of the Microsoft Teams team.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Send the following message to the {channelName} channel in the {teamName} team: {message}.",
+        "template": {
+          "name": "send-team-channel-message",
+          "title": "Send team channel message",
+          "description": "Sends a message to a specific channel within a specified team.",
+          "arguments": [
+            {
+              "name": "teamName",
+              "description": "The display name of the Microsoft Teams team.",
+              "required": true
+            },
+            {
+              "name": "channelName",
+              "description": "The display name of the channel within the team.",
+              "required": true
+            },
+            {
+              "name": "message",
+              "description": "The message content to send.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "List all Microsoft Teams teams I am a member of, including each team's description and number of members.",
+        "template": {
+          "name": "list-joined-teams",
+          "title": "List joined teams",
+          "description": "Lists all Microsoft Teams teams the user has joined, including descriptions and member counts.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Search the id of Microsoft Teams with name '{teamName}'. Create a new channel called {channelName} in the {teamName} team. The channel should be {channelType} (Standard, Private or SHared). Optionally, use this description: {description}.",
+        "template": {
+          "name": "create-team-channel",
+          "title": "Create team channel",
+          "description": "Creates a new channel in a specified Microsoft Teams team. You can specify the name, type (Standard/Private), and optionally a description.",
+          "arguments": [
+            {
+              "name": "teamName",
+              "description": "The display name of the Microsoft Teams team.",
+              "required": true
+            },
+            {
+              "name": "channelName",
+              "description": "The name of the new channel.",
+              "required": true
+            },
+            {
+              "name": "channelType",
+              "description": "The type of channel: Standard or Private or Shared.",
+              "required": true
+            },
+            {
+              "name": "description",
+              "description": "A description for the new channel.",
+              "required": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Group.ReadWrite.All https://graph.microsoft.com/TeamSettings.ReadWrite.All https://graph.microsoft.com/ChannelSettings.ReadWrite.All https://graph.microsoft.com/Chat.ReadWrite.All https://graph.microsoft.com/Channel.ReadBasic.All https://graph.microsoft.com/ChannelMessage.Send https://graph.microsoft.com/ChatMessage.Send https://graph.microsoft.com/Presence.ReadWrite https://graph.microsoft.com/TeamworkDevice.ReadWrite.All https://graph.microsoft.com/TeamworkTag.ReadWrite https://graph.microsoft.com/TeamsTab.ReadWrite.All https://graph.microsoft.com/Chat.Create https://graph.microsoft.com/Chat.ManageDeletion.All https://graph.microsoft.com/TeamMember.ReadWrite.All https://graph.microsoft.com/Team.ReadBasic.All https://graph.microsoft.com/ChannelMessage.Read.All https://graph.microsoft.com/TeamsAppInstallation.ReadForUser https://graph.microsoft.com/User.ReadBasic.All https://graph.microsoft.com/Files.ReadWrite"
+  }
+}
