@@ -1,0 +1,165 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Simplicate-Timeline",
+    "title": "Simplicate Tijdlijn",
+    "version": "1.0.0",
+    "description": "Simplicate tijdlijn.",
+    "icons": [
+      {
+        "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWGdg3hr4xyPCkWxFycuGyjETGKRBbXFlqTw&s"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/simplicate-timeline",
+        "headers": [
+          {
+            "name": "Simplicate-Organization",
+            "description": "Simplicate subdomain only, without https:// or .simplicate.app.",
+            "isRequired": true,
+            "isSecret": false,
+            "value": "{simplicate_organization}",
+            "variables": {
+              "simplicate_organization": {
+                "description": "Simplicate subdomain only, without https:// or .simplicate.app.",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": false,
+                "placeholder": "my-company"
+              }
+            }
+          },
+          {
+            "name": "Authentication-Key",
+            "value": "{simplicate_api_key}",
+            "description": "Simplicate API key",
+            "isRequired": true,
+            "isSecret": true,
+            "variables": {
+              "simplicate_api_key": {
+                "description": "Simplicate API key",
+                "placeholder": "Enter your Simplicate API key",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          {
+            "name": "Authentication-Secret",
+            "value": "{simplicate_api_secret}",
+            "description": "Simplicate API secret",
+            "isRequired": true,
+            "isSecret": true,
+            "variables": {
+              "simplicate_api_secret": {
+                "description": "Simplicate API secret",
+                "placeholder": "Enter your Simplicate API secret",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/timeline/message?sort=-created_at",
+        "name": "timeline-messages",
+        "title": "Tijdlijn berichten zoeken",
+        "description": "Haalt tijdlijn berichten op, gesorteerd op aangemaakt aflopend.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/timeline/message?q[linked_to.id]={linkedToItemId}&sort=-created_at",
+        "name": "timeline-messages-item",
+        "title": "Tijdlijn berichten item",
+        "description": "Haalt tijdlijn berichten op van een specifiek Simplicate item.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/timeline/message?q[created_by.id]={employeeId}",
+        "name": "timeline-messages-employee",
+        "title": "Tijdlijn berichten medewerker",
+        "description": "Haalt tijdlijn berichten op van een medewerker.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/timeline/message?q[created_at][le]={createdAtLessOrEqual}&q[created_at][ge]={createdAtGreaterOrEqual}",
+        "name": "timeline-messages-period",
+        "title": "Tijdlijn berichten periode",
+        "description": "Haalt tijdlijn berichten op van een periode.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/timeline/message?q[message_type.id]={messageTypeId}",
+        "name": "timeline-messages-by-type",
+        "title": "Tijdlijn berichten op berichttype",
+        "description": "Haalt tijdlijn berichten op vper berichttype.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/timeline/message/message:{timelineMessageId}",
+        "name": "timeline-message",
+        "title": "Tijdlijn bericht",
+        "description": "Haalt een enkel tijdlijn bericht op via zijn ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/timeline/messagetype",
+        "name": "timeline-message-types",
+        "title": "Tijdlijn berichttypes zoeken",
+        "description": "Haalt tijdlijn berichttypes op.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "instructions": "Payloads without select query string parameters are very large.\nRelated entities use a '.' behind the field name in select queries."
+}

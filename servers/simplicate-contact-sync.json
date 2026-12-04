@@ -1,0 +1,18 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Simplicate-Contact-Sync",
+    "title": "Simplicate Outlook Contact Sync",
+    "version": "1.0.0",
+    "description": "Sync Simplicate CRM contacts to your own Outlook contacts folder. Entra only.",
+    "websiteUrl": "https://www.simplicate.com/",
+    "icons": [{ "src": "https://www.simplicate.com/favicon.ico" }],
+    "repository": { "source": "github", "url": "https://github.com/Streaik/streaik-mcp-servers" },
+    "remotes": [{ "type": "streamable-http", "url": "https://default-mcp-host.invalid/simplicate-contact-sync" }]
+  },
+  "capabilities": { "resources": [], "resourceTemplates": [], "prompts": [] },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Contacts.ReadWrite"
+  },
+  "instructions": "One-way sync into the signed-in user's Outlook Simplicate folder. By default the tool only adds or updates managed contacts. Pruning is opt-in and requires explicit user confirmation."
+}

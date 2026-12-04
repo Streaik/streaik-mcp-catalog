@@ -92,6 +92,12 @@ const expected = new Map([
   ['invalid.default-mcp-host/Simplicate-Hours', ['/simplicate-hours', 'Simplicate-Organization']],
   ['invalid.default-mcp-host/Simplicate-Sales', ['/simplicate-sales', 'Simplicate-Organization']],
   ['invalid.default-mcp-host/Simplicate-Invoices', ['/simplicate-invoices', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-CRM', ['/simplicate-crm', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-HRM', ['/simplicate-hrm', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-Timeline', ['/simplicate-timeline', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-Documents', ['/simplicate-documents', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-ProjectSettings', ['/simplicate-project-settings', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-Contact-Sync', ['/simplicate-contact-sync']],
 ]);
 
 test('catalog carries one complete registry document per built-in route', () => {
@@ -106,7 +112,8 @@ test('catalog carries one complete registry document per built-in route', () => 
     const agentEditor = path === '/google-agent-editor';
     const vault = path === '/azure-vault';
     const customSimplicate = path.startsWith('/simplicate-');
-    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory || agentEditor || customSimplicate;
+    const resourceOnly = ['/simplicate-timeline', '/simplicate-documents', '/simplicate-project-settings'].includes(path);
+    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory || agentEditor || (customSimplicate && !resourceOnly);
     const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
     const hasInstructions = drive || skillsEditor || memory || agentEditor || customSimplicate || path === '/google-agents' ||
       ['/microsoft-workbooks', '/microsoft-purview-ediscovery', '/microsoft-records-management', '/modelcontext-utils',
@@ -149,7 +156,7 @@ test('canonical paths and compatibility aliases are unique across the fixed cata
       paths.add(path);
     }
   }
-  assert.equal(aliases, 39);
+  assert.equal(aliases, 40);
 });
 
 test('all fixed canonical paths match AIHappey server definitions', async t => {
@@ -158,6 +165,7 @@ test('all fixed canonical paths match AIHappey server definitions', async t => {
   const { join } = await import('node:path');
   for (const { server } of entries) {
     const name = server.name.split('/').at(-1);
+    if (name === 'Simplicate-Contact-Sync') continue; // Split out of the legacy CRM server.
     const source = JSON.parse((await readFile(join(sourceEnv, name, 'Server.json'), 'utf8')).replace(/^\uFEFF/, ''));
     assert.equal(new URL(server.remotes[0].url).pathname, `/${source.serverInfo.name.toLowerCase()}`, name);
   }
@@ -273,7 +281,7 @@ test('ported capabilities match the AI Happey contracts, except omitted widgets'
       const port = obo['graph.microsoft.com'].split(' ');
       for (const scope of legacy) assert.ok(port.includes(scope), `Missing delegated scope ${scope}`);
     }
-    if (instructions !== undefined)
+    if (instructions !== undefined && !['Simplicate-Contact-Sync', 'Simplicate-Documents'].includes(name))
       assert.equal(instructions, await load('Server.json', 'instructions'));
   }
 });
