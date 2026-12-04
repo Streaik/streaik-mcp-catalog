@@ -86,9 +86,12 @@ const expected = new Map([
   ['invalid.default-mcp-host/OpenXML-Excel', ['/openxml-excel']],
   ['invalid.default-mcp-host/OpenXML-Word', ['/openxml-word']],
   ['invalid.default-mcp-host/OpenXML-PowerPoint', ['/openxml-powerpoint']],
-  ['invalid.default-mcp-host/Simplicate', ['/simplicate', 'Authentication-Key']],
-  ['invalid.default-mcp-host/Simplicate-Projects', ['/simplicate-projects', 'Authentication-Key']],
-  ['invalid.default-mcp-host/Simplicate-Workflows', ['/simplicate-workflows', 'Authentication-Key']],
+  ['invalid.default-mcp-host/Simplicate', ['/simplicate', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-Projects', ['/simplicate-projects', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-Workflows', ['/simplicate-workflows', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-Hours', ['/simplicate-hours', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-Sales', ['/simplicate-sales', 'Simplicate-Organization']],
+  ['invalid.default-mcp-host/Simplicate-Invoices', ['/simplicate-invoices', 'Simplicate-Organization']],
 ]);
 
 test('catalog carries one complete registry document per built-in route', () => {
@@ -177,8 +180,8 @@ test('headers declare required secret inputs, without publishing credential valu
       continue;
     }
     const plans = server.name.endsWith('/Rijksoverheid-RuimtelijkePlannen');
-    const simplicate = expectedHeader === 'Authentication-Key';
-    assert.equal(headers.length, plans || simplicate ? 2 : 1);
+    const simplicate = expectedHeader === 'Simplicate-Organization';
+    assert.equal(headers.length, simplicate ? 3 : plans ? 2 : 1);
     const [header] = headers;
     assert.equal(header.name, expectedHeader);
     if (header.name === 'Authorization') {
@@ -191,9 +194,19 @@ test('headers declare required secret inputs, without publishing credential valu
       assert.deepEqual(Object.keys(header.variables), [variable]);
       assertSecretInput(header.variables[variable]);
     } else if (simplicate) {
-      assert.deepEqual(headers.map(item => item.name), ['Authentication-Key', 'Authentication-Secret']);
+      assert.deepEqual(headers.map(item => item.name), ['Simplicate-Organization', 'Authentication-Key', 'Authentication-Secret']);
+      assert.equal(header.value, '{simplicate_organization}');
+      assert.equal(header.isRequired, true);
+      assert.equal(header.isSecret, false);
+      assert.deepEqual(Object.keys(header.variables), ['simplicate_organization']);
+      const organization = header.variables.simplicate_organization;
+      assert.equal(organization.format, 'string');
+      assert.equal(organization.placeholder, 'my-company');
+      assert.equal(organization.isRequired, true);
+      assert.equal(organization.isSecret, false);
+      for (const field of ['value', 'default', 'choices']) assert.ok(!(field in organization));
       for (const [index, variable] of ['simplicate_api_key', 'simplicate_api_secret'].entries()) {
-        const item = headers[index];
+        const item = headers[index + 1];
         assert.equal(item.value, `{${variable}}`);
         assert.equal(item.isRequired, true);
         assert.equal(item.isSecret, true);

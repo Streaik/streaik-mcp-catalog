@@ -20,6 +20,22 @@
         "url": "https://default-mcp-host.invalid/simplicate-projects",
         "headers": [
           {
+            "name": "Simplicate-Organization",
+            "description": "Simplicate subdomain only, without https:// or .simplicate.app.",
+            "isRequired": true,
+            "isSecret": false,
+            "value": "{simplicate_organization}",
+            "variables": {
+              "simplicate_organization": {
+                "description": "Simplicate subdomain only, without https:// or .simplicate.app.",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": false,
+                "placeholder": "my-company"
+              }
+            }
+          },
+          {
             "name": "Authentication-Key",
             "value": "{simplicate_api_key}",
             "description": "Simplicate API key",
