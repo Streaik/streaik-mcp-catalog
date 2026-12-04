@@ -1,0 +1,98 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Pixabay",
+    "title": "Pixabay",
+    "version": "1.0.0",
+    "websiteUrl": "https://pixabay.com",
+    "description": "Browse and search free stock photos and videos from Pixabay.",
+    "icons": [
+      {
+        "src": "https://cdn.freebiesupply.com/logos/large/2x/pixabay-logo-png-transparent.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/pixabay",
+        "headers": [
+          {
+            "name": "X-Pixabay-Api-Key",
+            "value": "{pixabay_api_key}",
+            "description": "Your Pixabay API key.",
+            "isRequired": true,
+            "isSecret": true,
+            "variables": {
+              "pixabay_api_key": {
+                "description": "Your own Pixabay API key.",
+                "isRequired": true,
+                "isSecret": true,
+                "placeholder": "Enter your Pixabay API key",
+                "format": "string"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://pixabay.com/api/",
+        "name": "images",
+        "title": "Images",
+        "description": "Retrieve images from Pixabay. Returns all images if no query is specified.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://pixabay.com/api/videos/",
+        "name": "videos",
+        "title": "Videos",
+        "description": "Retrieve videos from Pixabay. Returns all videos if no query is specified.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://pixabay.com/api/?q={q}&lang={lang}&id={id}&image_type={image_type}&orientation={orientation}&category={category}&min_width={min_width}&min_height={min_height}&colors={colors}&editors_choice={editors_choice}&safesearch={safesearch}&order={order}&page={page}&per_page={per_page}",
+        "name": "search-images",
+        "title": "Search images",
+        "description": "Search images on Pixabay using supported query parameters.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://pixabay.com/api/videos/?q={q}&lang={lang}&id={id}&video_type={video_type}&category={category}&min_width={min_width}&min_height={min_height}&editors_choice={editors_choice}&safesearch={safesearch}&order={order}&page={page}&per_page={per_page}",
+        "name": "search-videos",
+        "title": "Search videos",
+        "description": "Search videos on Pixabay using supported query parameters.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Unsplash",
+    "title": "Unsplash",
+    "version": "1.0.0",
+    "websiteUrl": "https://unsplash.com",
+    "description": "Search and use free high-quality stock photos from Unsplash for content and design.",
+    "icons": [
+      {
+        "src": "https://cdn-icons-png.flaticon.com/256/5968/5968763.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/unsplash",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Client-ID {unsplash_access_key}",
+            "description": "Your Unsplash access key. The MCP client adds the Client-ID prefix.",
+            "isRequired": true,
+            "isSecret": true,
+            "variables": {
+              "unsplash_access_key": {
+                "description": "Your own Unsplash access key.",
+                "isRequired": true,
+                "isSecret": true,
+                "placeholder": "Enter your Unsplash access key",
+                "format": "string"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://api.unsplash.com/stats/total",
+        "name": "stats-total",
+        "title": "Totals",
+        "description": "Retrieves a list of global Unsplash statistics including total photos, views, downloads, likes, and more. Reflects aggregate platform metrics.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://api.unsplash.com/stats/month",
+        "name": "stats-month",
+        "title": "Monthly stats",
+        "description": "Retrieves overall Unsplash statistics for the past 30 days, including views, downloads, and engagement metrics.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uri": "https://api.unsplash.com/topics",
+        "name": "list-topics",
+        "title": "List topics",
+        "description": "Retrieves a single page from the list of all topics. Supports filtering, pagination, and sorting.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://api.unsplash.com/search/photos?query={query}&page={page}&per_page={per_page}&order_by={order_by}&collections={collections}&content_filter={content_filter}&color={color}&orientation={orientation}&lang={lang}",
+        "name": "search-photos",
+        "title": "Search photos",
+        "description": "Searches Unsplash for photos matching the given query. Supports filtering by color, orientation, collections, and content safety, with pagination and language options. Valid color values are: black_and_white, black, white, yellow, orange, red, purple, magenta, green, teal, and blue. Valid order_by values are latest and relevant. Valid orientation values: landscape, portrait, squarish",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.unsplash.com/search/collections?query={query}&page={page}&per_page={per_page}",
+        "name": "search-collections",
+        "title": "Search collections",
+        "description": "Searches Unsplash for collections matching the given query. Returns a single page of results with pagination options.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.unsplash.com/search/users?query={query}&page={page}&per_page={per_page}",
+        "name": "search-users",
+        "title": "Search users",
+        "description": "Searches Unsplash for users matching the given query. Returns a single page of results with pagination options.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.unsplash.com/topics/{id_or_slug}",
+        "name": "get-topic",
+        "title": "Get a topic",
+        "description": "Retrieves details for a single topic by its ID or slug.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://api.unsplash.com/topics/{id_or_slug}/photos?page={page}&per_page={per_page}&orientation={orientation}&order_by={order_by}",
+        "name": "get-topic-photos",
+        "title": "Get a topic’s photos",
+        "description": "Retrieves a paginated list of photos from a specific topic, with optional orientation and sorting filters.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  }
+}

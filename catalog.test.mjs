@@ -28,6 +28,14 @@ const expected = new Map([
   ['invalid.default-mcp-host/EPOnline', ['/ep-online', 'Authorization']],
   ['invalid.default-mcp-host/TweedeKamer', ['/tweede-kamer']],
   ['invalid.default-mcp-host/Stedin-eKlok', ['/stedin-eklok']],
+  ['invalid.default-mcp-host/BasisregistratieAdressenGebouwen', ['/basisregistratie-adressen-gebouwen', 'X-Api-Key']],
+  ['invalid.default-mcp-host/CentraalBureauStatistiek', ['/centraal-bureau-statistiek']],
+  ['invalid.default-mcp-host/DienstUitvoeringOnderwijs', ['/dienst-uitvoering-onderwijs']],
+  ['invalid.default-mcp-host/Luchtmeetnet', ['/luchtmeetnet']],
+  ['invalid.default-mcp-host/PDOK', ['/pdok']],
+  ['invalid.default-mcp-host/Pexels', ['/pexels', 'Authorization']],
+  ['invalid.default-mcp-host/Pixabay', ['/pixabay', 'X-Pixabay-Api-Key']],
+  ['invalid.default-mcp-host/Unsplash', ['/unsplash', 'Authorization']],
   ['invalid.default-mcp-host/Microsoft-OutlookAutomaticReplies', ['/microsoft-outlook-automatic-replies']],
   ['invalid.default-mcp-host/Microsoft-OutlookCalendar', ['/microsoft-outlook-calendar']],
   ['invalid.default-mcp-host/Microsoft-OutlookCalendarGroups', ['/microsoft-outlook-calendar-groups']],
@@ -99,6 +107,10 @@ const expected = new Map([
   ['invalid.default-mcp-host/Simplicate-ProjectSettings', ['/simplicate-project-settings', 'Simplicate-Organization']],
   ['invalid.default-mcp-host/Simplicate-Contact-Sync', ['/simplicate-contact-sync']],
 ]);
+const newResourcePorts = new Set([
+  'BasisregistratieAdressenGebouwen', 'CentraalBureauStatistiek', 'DienstUitvoeringOnderwijs',
+  'Luchtmeetnet', 'PDOK', 'Pexels', 'Pixabay', 'Unsplash',
+]);
 
 test('catalog carries one complete registry document per built-in route', () => {
   assert.deepEqual(new Set(entries.map(({ server }) => server.name)), new Set(expected.keys()));
@@ -156,7 +168,7 @@ test('canonical paths and compatibility aliases are unique across the fixed cata
       paths.add(path);
     }
   }
-  assert.equal(aliases, 40);
+  assert.equal(aliases, 43);
 });
 
 test('all fixed canonical paths match AIHappey server definitions', async t => {
@@ -172,6 +184,12 @@ test('all fixed canonical paths match AIHappey server definitions', async t => {
 });
 
 test('headers declare required secret inputs, without publishing credential values', () => {
+  const keyedPorts = {
+    BasisregistratieAdressenGebouwen: ['bag_api_key', ''],
+    Pexels: ['pexels_api_key', ''],
+    Pixabay: ['pixabay_api_key', ''],
+    Unsplash: ['unsplash_access_key', 'Client-ID '],
+  };
   function assertSecretInput(input) {
     assert.equal(input.format, 'string');
     assert.equal(input.isRequired, true);
@@ -192,7 +210,16 @@ test('headers declare required secret inputs, without publishing credential valu
     assert.equal(headers.length, simplicate ? 3 : plans ? 2 : 1);
     const [header] = headers;
     assert.equal(header.name, expectedHeader);
-    if (header.name === 'Authorization') {
+    const port = keyedPorts[server.name.split('/').at(-1)];
+    if (port) {
+      const [variable, prefix] = port;
+      assert.equal(header.isRequired, true);
+      assert.equal(header.isSecret, true);
+      assert.equal(header.value, `${prefix}{${variable}}`);
+      assert.ok(!('default' in header) && !('choices' in header));
+      assert.deepEqual(Object.keys(header.variables), [variable]);
+      assertSecretInput(header.variables[variable]);
+    } else if (header.name === 'Authorization') {
       const epOnline = server.name.endsWith('/EPOnline');
       const variable = epOnline ? 'ep_online_api_key' : 'openai_api_key';
       assert.equal(header.isRequired, true);
@@ -266,7 +293,7 @@ test('ported capabilities match the AI Happey contracts, except omitted widgets'
   const { join } = await import('node:path');
   for (const { server, capabilities, obo, instructions } of entries) {
     const name = server.name.split('/').at(-1);
-    if (!obo && !name.startsWith('Rijksoverheid-') && !['GitHub-RESTCountries', 'ModelContext-Utils'].includes(name)) continue;
+    if (!obo && !newResourcePorts.has(name) && !name.startsWith('Rijksoverheid-') && !['GitHub-RESTCountries', 'ModelContext-Utils'].includes(name)) continue;
     const base = join(sourceEnv, server.name.split('/').at(-1));
     const load = async (file, key) => JSON.parse(await readFile(join(base, file), 'utf8'))[key];
     const optional = (file, key) => load(file, key).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
