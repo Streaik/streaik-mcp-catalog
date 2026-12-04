@@ -44,6 +44,10 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-Applications', ['/microsoft-applications']],
   ['invalid.default-mcp-host/Microsoft-Licensing', ['/microsoft-licensing']],
   ['invalid.default-mcp-host/Microsoft-MyAuthenticationMethods', ['/microsoft-my-authentication-methods']],
+  ['invalid.default-mcp-host/Microsoft-AuthenticationMethods', ['/microsoft-authentication-methods']],
+  ['invalid.default-mcp-host/Microsoft-MySecurity', ['/microsoft-my-security']],
+  ['invalid.default-mcp-host/Microsoft-Copilot', ['/microsoft-copilot']],
+  ['invalid.default-mcp-host/Microsoft-Copilot-SharePoint', ['/microsoft-copilot-sharepoint']],
   ['invalid.default-mcp-host/Microsoft-IdentityProtection', ['/microsoft-identity-protection']],
   ['invalid.default-mcp-host/Microsoft-IdentityGovernance', ['/microsoft-identity-governance']],
   ['invalid.default-mcp-host/Microsoft-Purview-eDiscovery', ['/microsoft-purview-ediscovery']],
@@ -138,7 +142,7 @@ test('canonical paths and compatibility aliases are unique across the fixed cata
       paths.add(path);
     }
   }
-  assert.equal(aliases, 37);
+  assert.equal(aliases, 39);
 });
 
 test('all fixed canonical paths match AIHappey server definitions', async t => {

@@ -1,0 +1,59 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Microsoft-Copilot",
+    "title": "Microsoft Copilot",
+    "description": "Find answers from your Microsoft 365 documents and emails. Needs a Microsoft 365 Copilot license.",
+    "version": "1.0.0",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/microsoft-copilot"
+      }
+    ],
+    "icons": [
+      {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Microsoft-copilot-2026-seeklogo.svg/1280px-Microsoft-copilot-2026-seeklogo.svg.png"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/copilot/users/{userId}/onlineMeetings/{onlineMeetingId}/aiInsights",
+        "name": "meeting-aiinsights",
+        "title": "List AI insights for a meeting",
+        "description": "Returns all AI insights (summaries, action items, notes) generated for a Microsoft Teams meeting via Copilot.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ],
+          "priority": 0.9
+        }
+      },
+      {
+        "uriTemplate": "https://graph.microsoft.com/beta/copilot/users/{userId}/onlineMeetings/{onlineMeetingId}/aiInsights/{aiInsightId}",
+        "name": "meeting-aiinsight",
+        "title": "Get AI insight details for a meeting",
+        "description": "Returns detailed AI-generated meeting insights including notes, action items, and transcript-derived mentions.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ],
+          "priority": 1
+        }
+      }
+    ],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.Read.All https://graph.microsoft.com/Files.Read.All https://graph.microsoft.com/ExternalItem.Read.All https://graph.microsoft.com/FileStorageContainer.Selected https://graph.microsoft.com/OnlineMeetingAiInsight.Read.All https://graph.microsoft.com/Mail.Read https://graph.microsoft.com/People.Read.All https://graph.microsoft.com/OnlineMeetingTranscript.Read.All https://graph.microsoft.com/Chat.Read https://graph.microsoft.com/ChannelMessage.Read.All"
+  }
+}
