@@ -119,8 +119,36 @@ test('catalog carries one complete registry document per built-in route', () => 
     assert.match(server.version, /^\d+\.\d+\.\d+$/);
     assert.equal(server.remotes.length, 1);
     assert.equal(server.remotes[0].type, 'streamable-http');
-    assert.equal(server.remotes[0].url, `https://default-mcp-host.invalid${path}`);
+    assert.equal(server.remotes[0].url, `https://default-mcp-host.invalid/${server.name.split('/').at(-1).toLowerCase()}`);
     for (const field of ['id', 'path', 'provider', 'header', 'scheme']) assert.ok(!(field in server));
+  }
+});
+
+test('canonical paths and compatibility aliases are unique across the fixed catalog', () => {
+  const paths = new Set();
+  let aliases = 0;
+  for (const { file, server } of entries) {
+    const canonical = new URL(server.remotes[0].url).pathname;
+    const previous = `/${file.slice(0, -5)}`;
+    const routes = new Set([canonical, previous]);
+    aliases += routes.size - 1;
+    for (const path of routes) {
+      assert.match(path, /^\/[a-z0-9]+(?:[-_.][a-z0-9]+)*$/);
+      assert.ok(!paths.has(path), `Duplicate fixed MCP path: ${path}`);
+      paths.add(path);
+    }
+  }
+  assert.equal(aliases, 37);
+});
+
+test('all fixed canonical paths match AIHappey server definitions', async t => {
+  const sourceEnv = process.env.AIHAPPEY_MCP_SOURCE;
+  if (!sourceEnv) return t.skip('Set AIHAPPEY_MCP_SOURCE to the legacy Servers folder for URL parity testing.');
+  const { join } = await import('node:path');
+  for (const { server } of entries) {
+    const name = server.name.split('/').at(-1);
+    const source = JSON.parse((await readFile(join(sourceEnv, name, 'Server.json'), 'utf8')).replace(/^\uFEFF/, ''));
+    assert.equal(new URL(server.remotes[0].url).pathname, `/${source.serverInfo.name.toLowerCase()}`, name);
   }
 });
 

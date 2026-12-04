@@ -12,7 +12,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/microsoft-outlook-mail"
+        "url": "https://default-mcp-host.invalid/microsoft-outlookmail"
       }
     ],
     "websiteUrl": "https://outlook.office.com/mail",

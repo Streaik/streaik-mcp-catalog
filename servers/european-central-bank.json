@@ -18,7 +18,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/european-central-bank"
+        "url": "https://default-mcp-host.invalid/europeancentralbank"
       }
     ]
   },

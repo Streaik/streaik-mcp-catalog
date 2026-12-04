@@ -14,7 +14,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/google-agent-editor"
+        "url": "https://default-mcp-host.invalid/google-agenteditor"
       }
     ],
     "repository": {

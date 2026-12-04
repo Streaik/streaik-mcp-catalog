@@ -17,7 +17,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/anthropic-memory-versions",
+        "url": "https://default-mcp-host.invalid/anthropic-memoryversions",
         "headers": [
           {
             "name": "x-api-key",

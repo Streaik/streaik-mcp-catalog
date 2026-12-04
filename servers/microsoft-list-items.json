@@ -17,7 +17,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/microsoft-list-items"
+        "url": "https://default-mcp-host.invalid/microsoft-listitems"
       }
     ]
   },

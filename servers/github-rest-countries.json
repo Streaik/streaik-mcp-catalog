@@ -14,7 +14,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/github-rest-countries"
+        "url": "https://default-mcp-host.invalid/github-restcountries"
       }
     ]
   },

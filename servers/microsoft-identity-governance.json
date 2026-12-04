@@ -18,7 +18,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/microsoft-identity-governance"
+        "url": "https://default-mcp-host.invalid/microsoft-identitygovernance"
       }
     ]
   },

@@ -18,7 +18,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/tweede-kamer"
+        "url": "https://default-mcp-host.invalid/tweedekamer"
       }
     ]
   },

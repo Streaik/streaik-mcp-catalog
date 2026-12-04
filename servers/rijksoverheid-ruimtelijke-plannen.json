@@ -18,7 +18,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/rijksoverheid-ruimtelijke-plannen",
+        "url": "https://default-mcp-host.invalid/rijksoverheid-ruimtelijkeplannen",
         "headers": [
           {
             "name": "X-Api-Key",

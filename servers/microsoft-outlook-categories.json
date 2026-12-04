@@ -17,7 +17,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/microsoft-outlook-categories"
+        "url": "https://default-mcp-host.invalid/microsoft-outlookcategories"
       }
     ]
   },

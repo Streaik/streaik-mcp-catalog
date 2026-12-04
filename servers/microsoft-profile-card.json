@@ -18,7 +18,7 @@
     "remotes": [
       {
         "type": "streamable-http",
-        "url": "https://default-mcp-host.invalid/microsoft-profile-card"
+        "url": "https://default-mcp-host.invalid/microsoft-profilecard"
       }
     ]
   },
