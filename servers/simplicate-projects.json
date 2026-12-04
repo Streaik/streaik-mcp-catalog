@@ -1,0 +1,390 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Simplicate-Projects",
+    "title": "Simplicate Projecten",
+    "version": "1.0.0",
+    "description": "Simplicate projecten: projecten, fases en budgetten ophalen en analyseren.",
+    "icons": [
+      {
+        "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWGdg3hr4xyPCkWxFycuGyjETGKRBbXFlqTw&s"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/simplicate-projects",
+        "headers": [
+          {
+            "name": "Authentication-Key",
+            "value": "{simplicate_api_key}",
+            "description": "Simplicate API key",
+            "isRequired": true,
+            "isSecret": true,
+            "variables": {
+              "simplicate_api_key": {
+                "description": "Simplicate API key",
+                "placeholder": "Enter your Simplicate API key",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          {
+            "name": "Authentication-Secret",
+            "value": "{simplicate_api_secret}",
+            "description": "Simplicate API secret",
+            "isRequired": true,
+            "isSecret": true,
+            "variables": {
+              "simplicate_api_secret": {
+                "description": "Simplicate API secret",
+                "placeholder": "Enter your Simplicate API secret",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/project/project:{projectId}?select=project_manager.,project_status.,hours_rate_type,abnormal_address,abnormal_person_id,abnormal_organization_id,organization.,person.,separate_invoice_recipient.,contact.,my_organization_profile.,divergent_payment_term.,abnormal_contact_id,created_at,updated_at,simplicate_url,is_reverse_billing,is_invoice_approval,name,billable,can_register_mileage,project_number,note,start_date,end_date,invoice_reference,employees.,budget.",
+        "name": "projectdetails",
+        "title": "Projectdetails",
+        "description": "Haalt een enkel project op via zijn ID. Let op: Het project ID is een ander veld dan projectnummer.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/project?q[name]=*{nameFilter}*&q[teams.name]=*{teamName}*&q[my_organization_profile.organization.name]=*{myOrganizationName}*&q[employees.name]=*{employeeNameFilter}*&q[project_status.id]=projectstatus:{statusIdFilter}*&q[project_manager.name]=*{managerNameFilter}*&q[organization.name]=*{orgNameFilter}*&q[start_date][ge]={startDateGE}&q[end_date][le]={endDateLE}&offset={offset}&limit={limit}&sort={sortColumn}&select=project_manager.,project_status.,hours_rate_type,abnormal_address,abnormal_person_id,abnormal_organization_id,organization.,person.,separate_invoice_recipient.,contact.,my_organization_profile.,divergent_payment_term.,abnormal_contact_id,created_at,updated_at,simplicate_url,is_reverse_billing,is_invoice_approval,name,billable,can_register_mileage,project_number,note,start_date,end_date,invoice_reference,employees.,budget.&metadata=count",
+        "name": "projecten-gefilterd",
+        "title": "Projecten (gefilterd)",
+        "description": "Haalt projecten op met filters voor naam, status, team, medewerker, projectleider, organisatie en datumbereiken.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/assignment/assignment:{assignmentId}",
+        "name": "details-projecttoewijzing",
+        "title": "Details projecttoewijzing",
+        "description": "Haalt een enkele projecttoewijzing op via zijn ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/assignment?q[project.id]=project:{projectIdFilter}*&q[status.id]=assignmentstatus:{statusIdFilter}*&q[name]=*{nameFilter}*&q[employees.name]=*{employeeNameFilter}*&offset={offset}&limit={limit}&sort={sortColumn}",
+        "name": "projecttoewijzingen-gefilterd",
+        "title": "Projecttoewijzingen (gefilterd)",
+        "description": "Haalt projecttoewijzingen op met filters voor project, status, naam en toegewezen medewerkers.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/document/document:{documentId}",
+        "name": "projectdocument",
+        "title": "Projectdocument",
+        "description": "Haalt een enkel document op dat aan een project is gekoppeld via zijn ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/document?q[project.id]=project:{projectIdFilter}*&q[title]=*{titleFilter}*&q[document_type.id]=documenttype:{docTypeIdFilter}*&offset={offset}&limit={limit}&sort={sortColumn}&metadata=count",
+        "name": "projectdocumenten-gefilterd",
+        "title": "Projectdocumenten (gefilterd)",
+        "description": "Haalt documenten op die aan projecten zijn gekoppeld, met filters voor project, titel en documenttype. Ondersteunt paginering en sortering.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/service/service:{serviceId}",
+        "name": "details-projectdienst",
+        "title": "Details projectdienst",
+        "description": "Haalt een enkele projectdienst op via zijn ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/service?q[project_id]=project:{projectIdFilter}&q[name]=*{nameFilter}*&q[invoice_method]={invoiceMethodFilter}*&offset={offset}&limit={limit}&sort={sortColumn}&select=hour_types.,invoice_date,id,start_date,end_date,name,budget,service_number",
+        "name": "projectdiensten-gefilterd",
+        "title": "Projectdiensten (gefilterd)",
+        "description": "Haalt Projectdiensten op met filters voor project, naam en facturatiemethode (bijv. 'Uren', 'Vaste prijs', 'Abonnement').",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/purchase/purchase:{purchaseId}",
+        "name": "project-inkoopregistratie",
+        "title": "Project inkoopregistratie",
+        "description": "Haalt een enkele projectinkoopregistratie op via zijn ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/purchase?q[project.id]=project:{projectIdFilter}*&q[type]={typeFilter}*&q[invoice_number]=*{invoiceNumberFilter}*&offset={offset}&limit={limit}",
+        "name": "projectinkopen-gefilterd",
+        "title": "Projectinkopen (gefilterd)",
+        "description": "Haalt projectinkoopregistraties op met filters voor project, type (bijv. 'inkoop', 'kosten/uitgaven') en factuurnummer.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/reverseinvoice/reverseinvoice:{reverseInvoiceId}",
+        "name": "project-creditfactuur",
+        "title": "Project creditfactuur",
+        "description": "Haalt een enkele projectcreditfactuur op via zijn ID.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/reverseinvoice?q[project.id]=project:{projectIdFilter}*&q[status]={statusFilter}*&offset={offset}&limit={limit}&sort={sortColumn}",
+        "name": "project-creditfacturen-gefilterd",
+        "title": "Project creditfacturen (gefilterd)",
+        "description": "Haalt projectcreditfacturen op met filters voor project en status (bijv. 'open', 'concept', 'gefactureerd').",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://{organization}.simplicate.app/api/v2/projects/assignmentbudget?q[range_start]={rangeStart}&q[employee_id]=employee:{employeeId}&q[assignment_id]=assignment:{assignmentId}&offset={offset}&limit={limit}&sort={sortColumn}",
+        "name": "details-budget-projecttoewijzing",
+        "title": "Details budget projecttoewijzing",
+        "description": "Haal budgetinformatie op (gepland bedrag, besteed bedrag etc.) van een toewijzing voor een specifieke medewerker binnen een bepaald datumbereik. 'rangeStart' moet JJJJ-MM-DD zijn.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": [
+      {
+        "prompt": "Toon alle actieve projecten waarbij de huidige medewerker betrokken is. Geef per project de naam, de status, de projectmanager en de rol van de medewerker.",
+        "template": {
+          "name": "actieve-projecten-huidige-medewerker",
+          "title": "Actieve projecten huidige medewerker",
+          "description": "Toont alle actieve projecten waaraan de huidige medewerker deelneemt, inclusief kerngegevens.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Welke actieve projecten zijn over hun einddatum heen? Toon projectnaam, projectmanager, status en einddatum. Sorteer op einddatum oplopend (oudste overschrijding eerst).",
+        "template": {
+          "name": "projecten-over-deadline",
+          "title": "Actieve projecten over de deadline",
+          "description": "Vindt actieve projecten met een einddatum in het verleden.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Welke projecten starten in de komende 30 dagen? Toon projectnaam, startdatum, status en projectmanager. Sorteer op startdatum oplopend.",
+        "template": {
+          "name": "binnenkort-startende-projecten",
+          "title": "Binnenkort startende projecten",
+          "description": "Projecten met startdatum in de komende 30 dagen.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Welke actieve projecten hebben geen einddatum ingevuld? Toon projectnaam, projectmanager en status.",
+        "template": {
+          "name": "projecten-zonder-einddatum",
+          "title": "Projecten zonder einddatum",
+          "description": "Hygiënelijst van actieve projecten zonder einddatum.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Welke projecten missen een projectmanager? Toon projectnaam, status, start- en einddatum (indien bekend).",
+        "template": {
+          "name": "projecten-zonder-projectmanager",
+          "title": "Projecten zonder projectmanager",
+          "description": "Hygiënelijst van projecten zonder PM.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Welke actieve projecten lopen het langst? Toon projectnaam, startdatum, status en projectmanager. Sorteer op startdatum oplopend (oudst eerst).",
+        "template": {
+          "name": "langst-lopende-projecten-actief",
+          "title": "Langst lopende actieve projecten",
+          "description": "Snelle scan van ‘oude’ actieve projecten.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Geef een overzicht met een telling per projectstatus en het totaal aantal projecten.",
+        "template": {
+          "name": "projecten-per-status-samenvatting",
+          "title": "Samenvatting projecten per status",
+          "description": "Compacte status-telling met totaalsom.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Voor projectleider {medewerkerNaam}: geef alle actieve projecten met einddatum en status. Sorteer op einddatum oplopend.",
+        "template": {
+          "name": "actieve-projecten-projectleider",
+          "title": "Actieve projecten (projectleider)",
+          "description": "Focuslijst voor één projectleider.",
+          "arguments": [
+            {
+              "name": "medewerkerNaam",
+              "description": "Naam van de projectleider.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Voor team {teamNaam}: geef alle actieve projecten met projectmanager, status en einddatum. Sorteer op einddatum aflopend.",
+        "template": {
+          "name": "actieve-projecten-team",
+          "title": "Actieve projecten (team)",
+          "description": "Alle lopende projecten voor één team.",
+          "arguments": [
+            {
+              "name": "teamNaam",
+              "description": "Naam van het team.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Welke projecten zijn de afgelopen maand afgerond? Geef per project de naam, einddatum en projectmanager.",
+        "template": {
+          "name": "recent-afgeronde-projecten",
+          "title": "Recent afgeronde projecten",
+          "description": "Lijst van projecten die recent zijn afgerond met kerngegevens.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Welke drie projecten hebben momenteel het hoogste totale budget? Sorteer op budget.total.value_budget aflopend. Geef per project de naam, het budget, de status en de projectmanager.",
+        "template": {
+          "name": "top-projecten-budget",
+          "title": "Projecten met hoogste budget",
+          "description": "Toont de drie projecten met het grootste totale budget.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Geef voor project {projectNaam} een samenvatting van de status: wie is de projectmanager, wat is de huidige status, wat is het begindatum en einddatum? Voeg ook de teamleden toe, indien bekend.",
+        "template": {
+          "name": "project-samenvatting-status",
+          "title": "Projectstatus samenvatting",
+          "description": "Toont een overzicht van kerngegevens van een project met een snapshot van de projectorganisatie.",
+          "arguments": [
+            {
+              "name": "projectNaam",
+              "description": "Naam van het project.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Geef een overzicht van alle projectleiders en hun actieve projecten. Als een projectleider veel actieve projecten heeft geef je alleen het aantal projecten van de betreffende projectleider.",
+        "template": {
+          "name": "projecten-per-projectleider",
+          "title": "Projecten per projectleider",
+          "description": "Toont per projectleider een overzicht van alle projecten waarvan hij of zij projectleider is.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "Geef een overzicht van alle projecten die we voor bedrijf {naamBedrijf} hebben uitgevoerd? Geef per project de naam, startdatum, status en projectmanager.",
+        "template": {
+          "name": "alle-projecten-bedrijf",
+          "title": "Alle projecten (bedrijf)",
+          "description": "Toont een overzicht van de alle projecten van een bedrijf.",
+          "arguments": [
+            {
+              "name": "naamBedrijf",
+              "description": "Naam van her bedrijf.",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "Voor team {teamNaam}: welke lopende projecten hebben een einddatum in de komende 30 dagen? Geef een lijst met projectnaam, status, projectmanager en einddatum.",
+        "template": {
+          "name": "lopende-projecten-team-aflopend",
+          "title": "Binnenkort aflopende teamprojecten",
+          "description": "Lijst van lopende teamprojecten die binnenkort aflopen.",
+          "arguments": [
+            {
+              "name": "teamNaam",
+              "description": "Naam van het team.",
+              "required": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read"
+  },
+  "instructions": "Payloads without select query string parameters are very large.\nRelated entities use a '.' behind the field name in select queries. Total item count is returned in list responses. Use limit=1 with filters to count totals of large datasets. There is NO need to include unused filter properties in resources. Resource templates are only supplied with all options to show all working options compact. NULL values may be searched with null : q[name]=null. Non NULL values may be searched with *: q[name]=*"
+}

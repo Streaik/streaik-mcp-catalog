@@ -86,6 +86,9 @@ const expected = new Map([
   ['invalid.default-mcp-host/OpenXML-Excel', ['/openxml-excel']],
   ['invalid.default-mcp-host/OpenXML-Word', ['/openxml-word']],
   ['invalid.default-mcp-host/OpenXML-PowerPoint', ['/openxml-powerpoint']],
+  ['invalid.default-mcp-host/Simplicate', ['/simplicate', 'Authentication-Key']],
+  ['invalid.default-mcp-host/Simplicate-Projects', ['/simplicate-projects', 'Authentication-Key']],
+  ['invalid.default-mcp-host/Simplicate-Workflows', ['/simplicate-workflows', 'Authentication-Key']],
 ]);
 
 test('catalog carries one complete registry document per built-in route', () => {
@@ -99,9 +102,10 @@ test('catalog carries one complete registry document per built-in route', () => 
     const memory = path === '/onedrive-memory';
     const agentEditor = path === '/google-agent-editor';
     const vault = path === '/azure-vault';
-    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory || agentEditor;
+    const customSimplicate = path.startsWith('/simplicate-');
+    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory || agentEditor || customSimplicate;
     const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
-    const hasInstructions = drive || skillsEditor || memory || agentEditor || path === '/google-agents' ||
+    const hasInstructions = drive || skillsEditor || memory || agentEditor || customSimplicate || path === '/google-agents' ||
       ['/microsoft-workbooks', '/microsoft-purview-ediscovery', '/microsoft-records-management', '/modelcontext-utils',
         '/tweede-kamer', '/stedin-eklok'].includes(path) || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
@@ -173,7 +177,8 @@ test('headers declare required secret inputs, without publishing credential valu
       continue;
     }
     const plans = server.name.endsWith('/Rijksoverheid-RuimtelijkePlannen');
-    assert.equal(headers.length, plans ? 2 : 1);
+    const simplicate = expectedHeader === 'Authentication-Key';
+    assert.equal(headers.length, plans || simplicate ? 2 : 1);
     const [header] = headers;
     assert.equal(header.name, expectedHeader);
     if (header.name === 'Authorization') {
@@ -185,6 +190,16 @@ test('headers declare required secret inputs, without publishing credential valu
       assert.ok(!('default' in header) && !('choices' in header));
       assert.deepEqual(Object.keys(header.variables), [variable]);
       assertSecretInput(header.variables[variable]);
+    } else if (simplicate) {
+      assert.deepEqual(headers.map(item => item.name), ['Authentication-Key', 'Authentication-Secret']);
+      for (const [index, variable] of ['simplicate_api_key', 'simplicate_api_secret'].entries()) {
+        const item = headers[index];
+        assert.equal(item.value, `{${variable}}`);
+        assert.equal(item.isRequired, true);
+        assert.equal(item.isSecret, true);
+        assert.deepEqual(Object.keys(item.variables), [variable]);
+        assertSecretInput(item.variables[variable]);
+      }
     } else if (header.name === 'X-Api-Key') {
       assert.equal(header.isRequired, true);
       assert.equal(header.isSecret, true);

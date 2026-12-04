@@ -1,0 +1,64 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Simplicate",
+    "title": "Simplicate",
+    "version": "1.0.0",
+    "websiteUrl": "https://www.simplicate.com",
+    "description": "Officiële Simplicate AI-connector voor je eigen Simplicate-omgeving.",
+    "icons": [
+      {
+        "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWGdg3hr4xyPCkWxFycuGyjETGKRBbXFlqTw&s"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/simplicate",
+        "headers": [
+          {
+            "name": "Authentication-Key",
+            "value": "{simplicate_api_key}",
+            "description": "Simplicate API key",
+            "isRequired": true,
+            "isSecret": true,
+            "variables": {
+              "simplicate_api_key": {
+                "description": "Simplicate API key",
+                "placeholder": "Enter your Simplicate API key",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          },
+          {
+            "name": "Authentication-Secret",
+            "value": "{simplicate_api_secret}",
+            "description": "Simplicate API secret",
+            "isRequired": true,
+            "isSecret": true,
+            "variables": {
+              "simplicate_api_secret": {
+                "description": "Simplicate API secret",
+                "placeholder": "Enter your Simplicate API secret",
+                "format": "string",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [],
+    "prompts": []
+  }
+}
