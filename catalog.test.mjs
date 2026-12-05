@@ -22,6 +22,10 @@ const expected = new Map([
   ['invalid.default-mcp-host/Anthropic-Vaults', ['/anthropic-vaults', 'x-api-key']],
   ['invalid.default-mcp-host/GitHub-RESTCountries', ['/github-rest-countries']],
   ['invalid.default-mcp-host/ModelContext-Utils', ['/modelcontext-utils']],
+  ['invalid.default-mcp-host/AgentTools', ['/agenttools']],
+  ['invalid.default-mcp-host/HTTP', ['/http']],
+  ['invalid.default-mcp-host/Calcasa', ['/calcasa']],
+  ['invalid.default-mcp-host/GitHub-ClosedXML', ['/github-closedxml']],
   ['invalid.default-mcp-host/Rijksoverheid-Omgevingsinformatie', ['/rijksoverheid-omgevingsinformatie', 'X-Api-Key']],
   ['invalid.default-mcp-host/Rijksoverheid-RuimtelijkePlannen', ['/rijksoverheid-ruimtelijke-plannen', 'X-Api-Key']],
   ['invalid.default-mcp-host/EuropeanCentralBank', ['/european-central-bank']],
@@ -111,6 +115,8 @@ const newResourcePorts = new Set([
   'BasisregistratieAdressenGebouwen', 'CentraalBureauStatistiek', 'DienstUitvoeringOnderwijs',
   'Luchtmeetnet', 'PDOK', 'Pexels', 'Pixabay', 'Unsplash',
 ]);
+const exactLegacyPorts = new Set(['AgentTools', 'HTTP', 'Calcasa', 'GitHub-ClosedXML']);
+const sourceFolder = name => name === 'AgentTools' ? 'Agent' : name;
 
 test('catalog carries one complete registry document per built-in route', () => {
   assert.deepEqual(new Set(entries.map(({ server }) => server.name)), new Set(expected.keys()));
@@ -125,7 +131,7 @@ test('catalog carries one complete registry document per built-in route', () => 
     const vault = path === '/azure-vault';
     const customSimplicate = path.startsWith('/simplicate-');
     const resourceOnly = ['/simplicate-timeline', '/simplicate-documents', '/simplicate-project-settings'].includes(path);
-    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || drive || skillsEditor || memory || agentEditor || (customSimplicate && !resourceOnly);
+    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || path === '/github-closedxml' || drive || skillsEditor || memory || agentEditor || (customSimplicate && !resourceOnly);
     const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
     const hasInstructions = drive || skillsEditor || memory || agentEditor || customSimplicate || path === '/google-agents' ||
       ['/microsoft-workbooks', '/microsoft-purview-ediscovery', '/microsoft-records-management', '/modelcontext-utils',
@@ -145,7 +151,11 @@ test('catalog carries one complete registry document per built-in route', () => 
     for (const value of Object.values(capabilities)) assert.ok(Array.isArray(value));
     assert.equal(server.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json');
     assert.match(server.name, /^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/);
-    assert.ok(server.title && server.description && server.description.length <= 100);
+    assert.ok(server.title && server.description);
+    if (path === '/agenttools') {
+      // This private catalog keeps the legacy description verbatim for client compatibility.
+      assert.equal(server.description, 'Utility tools for agents: log internal thoughts, pause execution during workflows, ask follow-up questions and finish tasks.');
+    } else assert.ok(server.description.length <= 100);
     assert.match(server.version, /^\d+\.\d+\.\d+$/);
     assert.equal(server.remotes.length, 1);
     assert.equal(server.remotes[0].type, 'streamable-http');
@@ -178,7 +188,7 @@ test('all fixed canonical paths match AIHappey server definitions', async t => {
   for (const { server } of entries) {
     const name = server.name.split('/').at(-1);
     if (name === 'Simplicate-Contact-Sync') continue; // Split out of the legacy CRM server.
-    const source = JSON.parse((await readFile(join(sourceEnv, name, 'Server.json'), 'utf8')).replace(/^\uFEFF/, ''));
+    const source = JSON.parse((await readFile(join(sourceEnv, sourceFolder(name), 'Server.json'), 'utf8')).replace(/^\uFEFF/, ''));
     assert.equal(new URL(server.remotes[0].url).pathname, `/${source.serverInfo.name.toLowerCase()}`, name);
   }
 });
@@ -293,13 +303,19 @@ test('ported capabilities match the AI Happey contracts, except omitted widgets'
   const { join } = await import('node:path');
   for (const { server, capabilities, obo, instructions } of entries) {
     const name = server.name.split('/').at(-1);
-    if (!obo && !newResourcePorts.has(name) && !name.startsWith('Rijksoverheid-') && !['GitHub-RESTCountries', 'ModelContext-Utils'].includes(name)) continue;
-    const base = join(sourceEnv, server.name.split('/').at(-1));
-    const load = async (file, key) => JSON.parse(await readFile(join(base, file), 'utf8'))[key];
+    if (!obo && !exactLegacyPorts.has(name) && !newResourcePorts.has(name) && !name.startsWith('Rijksoverheid-') && !['GitHub-RESTCountries', 'ModelContext-Utils'].includes(name)) continue;
+    const base = join(sourceEnv, sourceFolder(name));
+    const load = async (file, key) => JSON.parse((await readFile(join(base, file), 'utf8')).replace(/^\uFEFF/, ''))[key];
     const optional = (file, key) => load(file, key).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
     assert.deepEqual(capabilities.resources, (await optional('Resources.json', 'resources')).filter(resource => !resource.uri.startsWith('ui://')));
     assert.deepEqual(capabilities.resourceTemplates, await optional('ResourceTemplates.json', 'resourceTemplates'));
     assert.deepEqual(capabilities.prompts, await optional('Prompts.json', 'prompts'));
+    if (exactLegacyPorts.has(name)) {
+      const legacy = await load('Server.json', 'serverInfo');
+      const { $schema, repository, remotes, ...info } = server;
+      assert.deepEqual({ ...info, name }, legacy);
+      assert.deepEqual(obo, await load('Server.json', 'obo'));
+    }
     if (['Microsoft-OneDrive', 'Microsoft-Users', 'Microsoft-UserManagement', 'SharePoint', 'OneDrive-SkillsEditor'].includes(name)) {
       assert.deepEqual(obo, await load('Server.json', 'obo'));
     }

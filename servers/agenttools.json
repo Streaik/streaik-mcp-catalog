@@ -1,0 +1,24 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/AgentTools",
+    "title": "Agent Tools",
+    "version": "1.0.0",
+    "description": "Utility tools for agents: log internal thoughts, pause execution during workflows, ask follow-up questions and finish tasks.",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/agenttools"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [],
+    "prompts": []
+  }
+}

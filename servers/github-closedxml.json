@@ -1,0 +1,32 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/GitHub-ClosedXML",
+    "title": "GitHub ClosedXML",
+    "version": "1.0.0",
+    "description": "Create, view, and edit Excel spreadsheets quickly and easily.",
+    "icons": [
+      {
+        "src": "https://avatars.githubusercontent.com/u/21276615?v=4"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/github-closedxml"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.ReadWrite.All"
+  }
+}

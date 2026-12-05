@@ -1,0 +1,128 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Calcasa",
+    "title": "Calcasa",
+    "version": "1.0.0",
+    "websiteUrl": "https://calcasa.nl",
+    "description": "WOX-kwartaalberichten van Calcasa: actuele woningmarktdata en kerncijfers vergelijken.",
+    "icons": [
+      {
+        "src": "https://pbs.twimg.com/profile_images/1374711327013416962/4Uq38c5o_400x400.jpg"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/calcasa"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "name": "calcasa-onderzoek-index",
+        "title": "Calcasa Onderzoekspagina",
+        "description": "Indexpagina met alle Calcasa-onderzoeken en kwartaalberichten.",
+        "uri": "https://calcasa.nl/onderzoek/",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "name": "calcasa-wox-2025q1-page",
+        "title": "Calcasa WOX kwartaalbericht 2025 Q1 – Pagina",
+        "description": "Webpagina met toelichting en downloads van het Calcasa WOX kwartaalbericht Q1 2025.",
+        "uri": "https://calcasa.nl/onderzoek/2025-q1-wox-kwartaalbericht/",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "name": "calcasa-wox-2025q2-nl",
+        "title": "Calcasa WOX kwartaalbericht 2025 Q2 (NL)",
+        "description": "Het Nederlandstalige WOX kwartaalbericht K2 2025 met kerncijfers en doorstroomanalyse.",
+        "uri": "https://calcasa.nl/files/Calcasa_WOX_2025K2.pdf",
+        "mimeType": "application/pdf",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "name": "calcasa-wox-2025q2-en",
+        "title": "Calcasa WOX Quarterly Q2 2025 (EN)",
+        "description": "The English WOX Quarterly Q2 2025 with key figures and analysis.",
+        "uri": "https://calcasa.nl/files/Calcasa_WOX_2025Q2.pdf",
+        "mimeType": "application/pdf",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [],
+    "prompts": [
+      {
+        "prompt": "Analyseer het ALLERLAATSTE Calcasa WOX kwartaalbericht en lever actiegerichte inzichten voor vastgoedconsultants.\nWerkwijze:\n1) Data-acquisitie (altijd live): gebruik ReadResourceTemplate 'calcasa-onderzoek-index' om de actuele kwartaalberichten te vinden; selecteer het meest recente (bijv. 2025 Q2).\n2) Haal de PDF op via ReadResourceTemplate 'calcasa-wox-pdf' en voer tekstextractie/parsingslag uit.\n3) Extracties: landelijk prijsniveau, transacties, doorstroompercentages, provinciale verschillen, stedelijke vs. landelijke patronen, woningtypeverschillen.\n4) Analyse & synthese: bereken veranderingen t.o.v. vorig kwartaal/jaar, signaleer drivers (rente, beleid), kansen/risico’s.\n5) Output (NL): executive summary, tabel kerncijfers (laatste kwartaal), 3–6 bullets met nieuwe inzichten, 3–6 kansen/risico’s, bronverwijzingen (titel + paginanr + PDF-URL), UTC-tijdstempel.",
+        "template": {
+          "name": "calcasa-laatste-kwartaal-volledige-analyse",
+          "title": "Calcasa – Laatste kwartaal: volledige analyse",
+          "description": "Haalt live het meest recente Calcasa WOX kwartaalbericht op, extraheert kerncijfers en levert beslisgerichte inzichten.",
+          "arguments": []
+        }
+      },
+      {
+        "prompt": "###{resourceA}###\n###{resourceB}###\nVergelijk twee opgegeven Calcasa WOX kwartaalberichten en rapporteer verschillen.\nWerkwijze: voor beide PDF-resources tekst ophalen, kernindicatoren extraheren en delta berekenen per indicator; geef 5–8 bullets met belangrijkste veranderingen en implicaties; citeer paginarefs + URL’s.",
+        "template": {
+          "name": "calcasa-vergelijk-twee-kwartalen",
+          "title": "Calcasa – Vergelijk twee kwartalen",
+          "description": "Vergelijkt twee gekozen Calcasa WOX kwartaalberichten op kernindicatoren en duidt de verschillen.",
+          "arguments": [
+            {
+              "name": "resourceA",
+              "description": "Eerste kwartaalbericht (PDF-resource).",
+              "required": true
+            },
+            {
+              "name": "resourceB",
+              "description": "Tweede kwartaalbericht (PDF-resource).",
+              "required": true
+            }
+          ]
+        }
+      },
+      {
+        "prompt": "###{resources}###Maak een kerncijfer-tijdreeks uit meerdere Calcasa WOX kwartaalberichten.\nWerkwijze: voor alle opgegeven PDF’s kernindicatoren extraheren en een JSON + Markdown-tabel opbouwen; korte trend-duiding in 3–5 bullets; citeer bronnen per datapunt.",
+        "template": {
+          "name": "calcasa-kerncijfers-tijdreeks",
+          "title": "Calcasa – Kerncijfers tijdreeks",
+          "description": "Extraheert kernindicatoren uit meerdere Calcasa WOX-rapporten en bouwt een tijdreeks + tabel met korte trendduiding.",
+          "arguments": [
+            {
+              "name": "resources",
+              "description": "Lijst van Calcasa WOX kwartaalberichten (PDF-resources).",
+              "required": true
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

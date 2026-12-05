@@ -1,0 +1,24 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/HTTP",
+    "title": "HTTP",
+    "version": "1.0.0",
+    "description": "Make simple HTTP requests in workflows to fetch sites, submit data, or download files.",
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/http"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [],
+    "prompts": []
+  }
+}
