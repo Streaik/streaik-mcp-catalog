@@ -1,0 +1,44 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/TenderNed",
+    "title": "TenderNed",
+    "version": "1.0.0",
+    "websiteUrl": "https://www.tenderned.nl",
+    "description": "Zoek en analyseer NL-aanbestedingen, publicaties en gunningen voor marktverkenning en inschrijvingen.",
+    "icons": [
+      {
+        "src": "https://www.detirrel.nl/wp-content/uploads/2019/01/logo-tenderned.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/tenderned"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties?page={pageNumber}&size={pageSize}",
+        "name": "tenders",
+        "title": "Tenders van TenderNed",
+        "description": "Haal tenders op gepubliceerd via TenderNed. Max pagesize is 100.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  }
+}

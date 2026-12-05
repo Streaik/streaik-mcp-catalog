@@ -1,0 +1,148 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/Zorginzicht",
+    "title": "Zorginzicht",
+    "version": "1.0.0",
+    "websiteUrl": "https://www.zorginzicht.nl",
+    "description": "Open data over kwaliteit, aanbieders en prestaties in de Nederlandse zorgsector.",
+    "icons": [
+      {
+        "src": "https://www.zorginzicht.nl/assets/favicon/touch-icon.png"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/zorginzicht"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://www.zorginzicht.nl/openbare-data/open-data-geestelijke-gezondheidszorg",
+        "name": "open-data-geestelijke-gezondheidszorg",
+        "title": "Open data Geestelijke gezondheidszorg",
+        "description": "Publieke gegevens over aanbieders en prestaties in de geestelijke gezondheidszorg.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.zorginzicht.nl/algemeen/open-data-geestelijke-gezondheidszorg",
+        "name": "open-data-geestelijke-gezondheidszorg",
+        "title": "Open data Geestelijke gezondheidszorg",
+        "description": "Openbare kwaliteitsgegevens over geestelijke gezondheidszorg, waaronder het Kwaliteitsstatuut en CQi.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.zorginzicht.nl/openbare-data/open-data-gehandicaptenzorg",
+        "name": "open-data-gehandicaptenzorg",
+        "title": "Open data Gehandicaptenzorg",
+        "description": "Openbare gegevens over instellingen en kwaliteit in de gehandicaptenzorg.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.zorginzicht.nl/openbare-data/open-data-integrale-geboortezorg",
+        "name": "open-data-integrale-geboortezorg",
+        "title": "Open data Integrale geboortezorg",
+        "description": "Data over samenwerking en uitkomsten in de integrale geboortezorg.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.zorginzicht.nl/openbare-data/open-data-kraamzorg",
+        "name": "open-data-kraamzorg",
+        "title": "Open data Kraamzorg",
+        "description": "Publieke gegevens over organisaties en kwaliteit in de kraamzorgsector.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.zorginzicht.nl/openbare-data/open-data-medisch-specialistische-revalidatie-msr",
+        "name": "open-data-msr",
+        "title": "Open data Medisch-specialistische revalidatie (MSR)",
+        "description": "Open data over revalidatie-instellingen en uitkomsten binnen MSR.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.zorginzicht.nl/openbare-data/open-data-medisch-specialistische-zorg-msz-ziekenhuizen-en-zelfstandige-behandelcentra",
+        "name": "open-data-msz",
+        "title": "Open data Medisch-specialistische zorg (MSZ)",
+        "description": "Openbare data over ziekenhuizen en zelfstandige behandelcentra (MSZ).",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.zorginzicht.nl/openbare-data/open-data-verpleeghuiszorg",
+        "name": "open-data-verpleeghuiszorg",
+        "title": "Open data Verpleeghuiszorg",
+        "description": "Data over kwaliteit en prestaties in de verpleeghuiszorg.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uri": "https://www.zorginzicht.nl/openbare-data/open-data-wijkverpleging",
+        "name": "open-data-wijkverpleging",
+        "title": "Open data Wijkverpleging",
+        "description": "Publieke gegevens over aanbieders en prestaties in de wijkverpleging.",
+        "mimeType": "text/html",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [],
+    "prompts": []
+  }
+}

@@ -22,6 +22,11 @@ const expected = new Map([
   ['invalid.default-mcp-host/Anthropic-Vaults', ['/anthropic-vaults', 'x-api-key']],
   ['invalid.default-mcp-host/GitHub-RESTCountries', ['/github-rest-countries']],
   ['invalid.default-mcp-host/ModelContext-Utils', ['/modelcontext-utils']],
+  ['invalid.default-mcp-host/ModelContext-Documentation', ['/modelcontext-documentation']],
+  ['invalid.default-mcp-host/NederlandWereldwijd', ['/nederlandwereldwijd']],
+  ['invalid.default-mcp-host/ZorgkaartNederland', ['/zorgkaartnederland']],
+  ['invalid.default-mcp-host/TenderNed', ['/tenderned']],
+  ['invalid.default-mcp-host/Zorginzicht', ['/zorginzicht']],
   ['invalid.default-mcp-host/AgentTools', ['/agenttools']],
   ['invalid.default-mcp-host/HTTP', ['/http']],
   ['invalid.default-mcp-host/Calcasa', ['/calcasa']],
@@ -115,7 +120,10 @@ const newResourcePorts = new Set([
   'BasisregistratieAdressenGebouwen', 'CentraalBureauStatistiek', 'DienstUitvoeringOnderwijs',
   'Luchtmeetnet', 'PDOK', 'Pexels', 'Pixabay', 'Unsplash',
 ]);
-const exactLegacyPorts = new Set(['AgentTools', 'HTTP', 'Calcasa', 'GitHub-ClosedXML']);
+const exactLegacyPorts = new Set([
+  'AgentTools', 'HTTP', 'Calcasa', 'GitHub-ClosedXML',
+  'ModelContext-Documentation', 'NederlandWereldwijd', 'ZorgkaartNederland', 'TenderNed', 'Zorginzicht',
+]);
 const sourceFolder = name => name === 'AgentTools' ? 'Agent' : name;
 
 test('catalog carries one complete registry document per built-in route', () => {
@@ -155,6 +163,8 @@ test('catalog carries one complete registry document per built-in route', () => 
     if (path === '/agenttools') {
       // This private catalog keeps the legacy description verbatim for client compatibility.
       assert.equal(server.description, 'Utility tools for agents: log internal thoughts, pause execution during workflows, ask follow-up questions and finish tasks.');
+    } else if (path === '/tenderned') {
+      assert.equal(server.description, 'Zoek en analyseer NL-aanbestedingen, publicaties en gunningen voor marktverkenning en inschrijvingen.');
     } else assert.ok(server.description.length <= 100);
     assert.match(server.version, /^\d+\.\d+\.\d+$/);
     assert.equal(server.remotes.length, 1);

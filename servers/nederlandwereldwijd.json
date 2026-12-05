@@ -1,0 +1,117 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/NederlandWereldwijd",
+    "title": "Nederland Wereldwijd",
+    "version": "1.0.0",
+    "websiteUrl": "https://nederlandwereldwijd.nl",
+    "description": "Informatie over landen, reisadviezen en ambassades wereldwijd.",
+    "icons": [
+      {
+        "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2iQhd7hj99WHMJaUioSjAoW3uzvJ9N-CFaQ&s"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/nederlandwereldwijd"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://opendata.nederlandwereldwijd.nl/v2/sources/nederlandwereldwijd/openapi.json",
+        "name": "openapi-spec",
+        "title": "OpenAPI-specificatie",
+        "description": "Geeft de technische API-beschrijving in JSON-formaat.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "resourceTemplates": [
+      {
+        "uriTemplate": "https://opendata.nederlandwereldwijd.nl/v2/sources/nederlandwereldwijd/infotypes/countries?rows={rows}&output=json",
+        "name": "landen",
+        "title": "Landenoverzicht",
+        "description": "Haalt een lijst van landen op met basisinformatie en reisadvieslinks.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://opendata.nederlandwereldwijd.nl/v2/sources/nederlandwereldwijd/infotypes/countries/{land}&output=json",
+        "name": "land-informatie",
+        "title": "Landinformatie",
+        "description": "Toont gegevens van een specifiek land, zoals reisadvies en contactpunten.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://opendata.nederlandwereldwijd.nl/v2/sources/nederlandwereldwijd/infotypes/countries/{land}/traveladvice&output=json",
+        "name": "reisadvies",
+        "title": "Reisadvies per land",
+        "description": "Toont het actuele reisadvies voor een specifiek land.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://opendata.nederlandwereldwijd.nl/v2/sources/nederlandwereldwijd/infotypes/countries/{land}/nl-representation&output=json",
+        "name": "ambassades",
+        "title": "Ambassades en consulaten",
+        "description": "Geeft adressen van Nederlandse ambassades en consulaten in een land.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://opendata.nederlandwereldwijd.nl/v2/sources/nederlandwereldwijd/infotypes/hulp-bij-nood/{onderwerp}&output=json",
+        "name": "noodinformatie",
+        "title": "Noodinformatie",
+        "description": "Geeft informatie over wat te doen bij noodgevallen in het buitenland.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant",
+            "user"
+          ]
+        }
+      },
+      {
+        "uriTemplate": "https://opendata.nederlandwereldwijd.nl/v2/sources/nederlandwereldwijd/infotypes/traveladvice?modifiedSince={modifiedSince}&output=json",
+        "name": "gewijzigde-reisadviezen",
+        "title": "Gewijzigde reisadviezen",
+        "description": "Haalt reisadviezen op die sinds een bepaalde datum zijn gewijzigd.",
+        "mimeType": "application/json",
+        "annotations": {
+          "audience": [
+            "assistant"
+          ]
+        }
+      }
+    ],
+    "prompts": []
+  }
+}
