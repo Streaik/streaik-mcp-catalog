@@ -97,6 +97,9 @@ const expected = new Map([
   ['invalid.default-mcp-host/Microsoft-BrowserManagement', ['/microsoft-browser-management']],
   ['invalid.default-mcp-host/Microsoft-DeviceUpdates', ['/microsoft-device-updates']],
   ['invalid.default-mcp-host/Microsoft-SoftwareUpdates', ['/microsoft-software-updates']],
+  ['invalid.default-mcp-host/OneDrive-Canvas', ['/onedrive-canvas']],
+  ['invalid.default-mcp-host/OneDrive-HTMLCanvas', ['/onedrive-html-canvas']],
+  ['invalid.default-mcp-host/OneDrive-Skills', ['/onedrive-skills']],
   ['invalid.default-mcp-host/OneDrive-SkillsEditor', ['/onedrive-skills-editor']],
   ['invalid.default-mcp-host/OneDrive-Memory', ['/onedrive-memory']],
   ['invalid.default-mcp-host/SharePoint', ['/sharepoint']],
@@ -123,6 +126,7 @@ const newResourcePorts = new Set([
 const exactLegacyPorts = new Set([
   'AgentTools', 'HTTP', 'Calcasa', 'GitHub-ClosedXML',
   'ModelContext-Documentation', 'NederlandWereldwijd', 'ZorgkaartNederland', 'TenderNed', 'Zorginzicht',
+  'OneDrive-Canvas', 'OneDrive-HTMLCanvas', 'OneDrive-Skills',
 ]);
 const sourceFolder = name => name === 'AgentTools' ? 'Agent' : name;
 
@@ -133,15 +137,16 @@ test('catalog carries one complete registry document per built-in route', () => 
     const { file, server, capabilities, obo } = entry;
     const [path] = expected.get(server.name);
     const drive = path === '/microsoft-onedrive' || path === '/sharepoint';
+    const canvasOrSkills = ['/onedrive-canvas', '/onedrive-html-canvas', '/onedrive-skills'].includes(path);
     const skillsEditor = path === '/onedrive-skills-editor';
     const memory = path === '/onedrive-memory';
     const agentEditor = path === '/google-agent-editor';
     const vault = path === '/azure-vault';
     const customSimplicate = path.startsWith('/simplicate-');
     const resourceOnly = ['/simplicate-timeline', '/simplicate-documents', '/simplicate-project-settings'].includes(path);
-    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || path === '/github-closedxml' || drive || skillsEditor || memory || agentEditor || (customSimplicate && !resourceOnly);
+    const graph = path.startsWith('/microsoft-') || path.startsWith('/openxml-') || path === '/github-closedxml' || drive || canvasOrSkills || skillsEditor || memory || agentEditor || (customSimplicate && !resourceOnly);
     const classic = path === '/sharepoint-pages' || path === '/sharepoint-rest';
-    const hasInstructions = drive || skillsEditor || memory || agentEditor || customSimplicate || path === '/google-agents' ||
+    const hasInstructions = drive || canvasOrSkills || skillsEditor || memory || agentEditor || customSimplicate || path === '/google-agents' ||
       ['/microsoft-workbooks', '/microsoft-purview-ediscovery', '/microsoft-records-management', '/modelcontext-utils',
         '/tweede-kamer', '/stedin-eklok'].includes(path) || path.startsWith('/rijksoverheid-');
     assert.equal(file, `${path.slice(1)}.json`);
@@ -165,6 +170,8 @@ test('catalog carries one complete registry document per built-in route', () => 
       assert.equal(server.description, 'Utility tools for agents: log internal thoughts, pause execution during workflows, ask follow-up questions and finish tasks.');
     } else if (path === '/tenderned') {
       assert.equal(server.description, 'Zoek en analyseer NL-aanbestedingen, publicaties en gunningen voor marktverkenning en inschrijvingen.');
+    } else if (path === '/onedrive-skills') {
+      assert.equal(server.description, 'Discover and read Skills (SKILL.md) instructions and Skill files stored in your OneDrive /skills folder.');
     } else assert.ok(server.description.length <= 100);
     assert.match(server.version, /^\d+\.\d+\.\d+$/);
     assert.equal(server.remotes.length, 1);
@@ -188,7 +195,7 @@ test('canonical paths and compatibility aliases are unique across the fixed cata
       paths.add(path);
     }
   }
-  assert.equal(aliases, 43);
+  assert.equal(aliases, 44);
 });
 
 test('all fixed canonical paths match AIHappey server definitions', async t => {

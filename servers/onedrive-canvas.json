@@ -1,0 +1,44 @@
+{
+  "server": {
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+    "name": "invalid.default-mcp-host/OneDrive-Canvas",
+    "title": "OneDrive Canvas",
+    "version": "1.0.0",
+    "description": "Create and edit markdown files in OneDrive directly from chat workflows.",
+    "icons": [
+      {
+        "src": "https://www.aaudxp-cms.aau.dk/media/3sglfyu0/onedrive.png?width=960"
+      }
+    ],
+    "repository": {
+      "source": "github",
+      "url": "https://github.com/Streaik/streaik-mcp-servers"
+    },
+    "remotes": [
+      {
+        "type": "streamable-http",
+        "url": "https://default-mcp-host.invalid/onedrive-canvas"
+      }
+    ]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "uri": "https://www.markdownguide.org/basic-syntax",
+        "name": "markdown-basic-syntax",
+        "title": "Markdown Basic Syntax",
+        "description": "Reference guide that explains common Markdown formatting rules such as headings, lists, links, images and code blocks.",
+        "mimeType": "text/plain",
+        "annotations": {
+          "audience": ["assistant"]
+        }
+      }
+    ],
+    "resourceTemplates": [],
+    "prompts": []
+  },
+  "obo": {
+    "graph.microsoft.com": "https://graph.microsoft.com/User.Read https://graph.microsoft.com/Sites.ReadWrite.All"
+  },
+  "instructions": "Canvas markdown files can be stored on any drive as long as the user has write permissions. After you made updates to the canvas, always read the resource result with read_resource tool, so the user sees the latest version."
+}
